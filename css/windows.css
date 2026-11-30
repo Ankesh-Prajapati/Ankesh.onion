@@ -222,4 +222,14 @@
 .br-open{margin-top:6px;padding:9px 18px;border-radius:6px;border:none;background:var(--accent);color:#000;
   font-family:inherit;font-weight:700;font-size:0.78rem;cursor:pointer;}
 .br-open:hover{filter:brightness(1.1);}
+.br-group{font-size:0.62rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;text-align:left;margin:18px 0 8px;}
+.br-group:first-of-type{margin-top:0;}
+
+/* project card buttons */
+.project-links{display:flex;gap:8px;margin-top:10px;}
+.project-link{font-size:0.66rem;padding:4px 10px;border-radius:5px;text-decoration:none;
+  background:rgba(var(--accent-rgb),0.12);border:1px solid rgba(var(--accent-rgb),0.35);color:var(--accent);transition:background .15s;}
+.project-link:hover{background:rgba(var(--accent-rgb),0.22);}
+.project-link.ghost{background:transparent;border-color:var(--border);color:var(--muted);}
+.project-link.ghost:hover{border-color:var(--accent);color:var(--accent);}
 

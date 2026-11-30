@@ -30,22 +30,35 @@ const termData={
 <span class="t-blue">[2022-2023]</span> <span class="t-yellow">Web Developer @ MOROSQ</span>
   Secure web modules, vuln patching.
 `,
-  projects:`<span class="t-green">1. Warden</span> <span class="t-muted">(private)</span>
-   Static security analysis for Windows
-   thick-client apps: secrets, DLL hijack
-   risk, code-signing, RE exposure.
+  projects:`<span class="t-green">1. Warden</span>
+   Thick-client static analysis.
+   Secrets, DLL hijack, signing, TLS.
 
 <span class="t-green">2. GhostRecon</span>
-   Zero-dependency OSINT dork engine.
-   Multi-engine query builder & bulk exec.
+   OSINT dork engine with 400+ ready-made dorks.
 
 <span class="t-green">3. GhostRecon v2</span>
    Passive OSINT correlation console.
    7 recon modules -> single exposure score.
 
 <span class="t-green">4. PhishAware</span>
-   Frontend-only phishing awareness
-   simulation platform. GitHub Pages.
+   Phishing awareness simulations.
+   Runs fully in the browser.
+
+<span class="t-green">5. ProtoHop</span>
+   Interactive internet protocol lessons,
+   every packet decoded byte by byte.
+
+<span class="t-green">6. GHOSTGRID</span>
+   Live cyber threat map built on public
+   threat-intel feeds.
+
+<span class="t-green">7. Midnight Capsule</span>
+   3D vintage typewriter, just for fun.
+
+<span class="t-green">8. Type Garden</span>
+   Typing toy that grows a garden.
+<span class="t-muted">Open any of them in the</span> <span class="t-green">browser</span> <span class="t-muted">app.</span>
 `,
   certs:`<span class="t-green">✓</span> Certified Ethical Hacker (CEH)
 <span class="t-green">✓</span> Certified Network Security Practitioner (CNSP)

@@ -42,10 +42,14 @@ I deliver VAPT engagements across web, network, mobile, thick-client, cloud, and
 
 | Project | What it does |
 |---|---|
-| **Warden** *(private)* | Static security analysis for Windows thick-client apps: secrets exposure, DLL hijack risk, code-signing verification, RE exposure |
-| **GhostRecon** | Zero-dependency OSINT dork engine that builds and runs search-engine dorks across Google, Bing, DuckDuckGo, Brave, and Yandex |
-| **GhostRecon v2** | Passive OSINT correlation console: 7 recon modules rolled into a single exposure score |
-| **PhishAware** | Frontend-only phishing awareness simulation platform, runs entirely client-side on GitHub Pages |
+| **Warden** | Static security analysis for thick-client desktop apps: unsigned binaries, trust-all TLS, insecure deserialization, weak crypto, DLL hijacking and leaked secrets, all without running the target. [source](https://github.com/Ankesh-Prajapati/Warden) |
+| **GhostRecon** | Free Google-dorking and OSINT tool for bug bounty and VAPT work: 400+ ready-made dorks for credential leaks, exposed configs, CVEs, admin panels, Shodan queries and GitHub secrets. No signup, no backend. [live](https://ankesh-prajapati.github.io/ghostrecon/) · [source](https://github.com/Ankesh-Prajapati/ghostrecon) |
+| **GhostRecon v2** | Passive OSINT correlation console: runs seven free-source recon modules (WHOIS/RDAP, DNS, cert-transparency, TLS, HTTP posture, web footprint, breach cross-referencing) and correlates them into a single exposure score. No API keys required. [source](https://github.com/Ankesh-Prajapati/GHOSTRECON_V2.0) |
+| **PhishAware** | Frontend-only phishing awareness simulation platform. Runs entirely in the browser, stores progress locally, hosted as a static GitHub Pages site. [live](https://ankesh-prajapati.github.io/PhishAware/) · [source](https://github.com/Ankesh-Prajapati/PhishAware) |
+| **ProtoHop** | Watch the internet work, packet by packet: narrated, interactive lessons on HTTP, HTTPS, TCP, UDP, IP, DNS, DHCP, SSH, TLS and more, with every packet decoded byte by byte. [live](https://ankesh-prajapati.github.io/ProtoHop/) · [source](https://github.com/Ankesh-Prajapati/ProtoHop) |
+| **GHOSTGRID** | Live cyber threat map that plots currently flagged attacker IPs from public threat-intelligence feeds on a world map. No backend, no database, no API keys. [live](https://ankesh-prajapati.github.io/GHOSTGRID/) · [source](https://github.com/Ankesh-Prajapati/GHOSTGRID) |
+
+**Side projects, just for fun:** [Midnight Capsule](https://ankesh-prajapati.github.io/Midnight-Capsule/) (3d vintage typewriter) · [Type Garden](https://ankesh-prajapati.github.io/Type-Garden/) (typing toy that grows a garden)
 
 ## Get in touch
 

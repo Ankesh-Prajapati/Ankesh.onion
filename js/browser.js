@@ -1,17 +1,21 @@
 // ═════════════════════════════════════════════════════════════════
 // ONION BROWSER - in-portfolio browser for project links.
 // Only pages on this GitHub Pages host are framed; most other sites
-// (github.com, linkedin.com) send X-Frame-Options / frame-ancestors
+// (github.com repos, linkedin.com) send X-Frame-Options / frame-ancestors
 // and would just render blank, so they get a themed "refused" page
 // with a button to open them in a real tab instead.
 // ═════════════════════════════════════════════════════════════════
 var BR_HOME='onion://home';
 var BR_HOST='ankesh-prajapati.github.io';
 var BR_BOOKMARKS=[
-  {t:'PhishAware',u:'https://ankesh-prajapati.github.io/PhishAware/',d:'Phishing awareness simulator',tag:'LIVE'},
-  {t:'GhostRecon',u:'https://github.com/Ankesh-Prajapati/GhostRecon',d:'OSINT dork engine, source code',tag:'REPO'},
-  {t:'GitHub',u:'https://github.com/Ankesh-Prajapati',d:'All repositories',tag:'REPO'},
-  {t:'Ankesh.onion',u:'https://ankesh-prajapati.github.io/Ankesh.onion/',d:'This portfolio. Yes, inside itself.',tag:'LIVE'}
+  {t:'GhostRecon',u:'https://ankesh-prajapati.github.io/ghostrecon/',d:'OSINT dork engine',tag:'LIVE',g:'tools'},
+  {t:'PhishAware',u:'https://ankesh-prajapati.github.io/PhishAware/',d:'Phishing awareness simulator',tag:'LIVE',g:'tools'},
+  {t:'ProtoHop',u:'https://ankesh-prajapati.github.io/ProtoHop/',d:'Interactive protocol lessons',tag:'LIVE',g:'tools'},
+  {t:'GHOSTGRID',u:'https://ankesh-prajapati.github.io/GHOSTGRID/',d:'Live cyber threat map',tag:'LIVE',g:'tools'},
+  {t:'Warden',u:'https://github.com/Ankesh-Prajapati/Warden',d:'Thick-client static analysis',tag:'REPO',g:'tools'},
+  {t:'GhostRecon v2',u:'https://github.com/Ankesh-Prajapati/GHOSTRECON_V2.0',d:'OSINT correlation console',tag:'REPO',g:'tools'},
+  {t:'Midnight Capsule',u:'https://ankesh-prajapati.github.io/Midnight-Capsule/',d:'3D vintage typewriter',tag:'LIVE',g:'fun'},
+  {t:'Type Garden',u:'https://ankesh-prajapati.github.io/Type-Garden/',d:'Typing toy that grows a garden',tag:'LIVE',g:'fun'}
 ];
 var br={hist:[],i:-1};
 
@@ -74,15 +78,20 @@ function brRender(){
 }
 
 function brHomeHTML(){
-  return '<div class="br-home">'+
-    '<div class="br-logo">onion<span>://</span>home</div>'+
-    '<div class="br-sub">bookmarks &middot; projects and profiles</div>'+
-    '<div class="br-cards">'+BR_BOOKMARKS.map(function(b){
+  function cards(g){
+    return '<div class="br-cards">'+BR_BOOKMARKS.filter(function(b){return b.g===g;}).map(function(b){
       return '<button class="br-card" onclick="browserGo(\''+b.u+'\')">'+
         '<span class="br-tag'+(b.tag==='LIVE'?' live':'')+'">'+b.tag+'</span>'+
         '<b>'+escHtml(b.t)+'</b><span>'+escHtml(b.d)+'</span>'+
         '<i>'+escHtml(b.u.replace(/^https:\/\//,''))+'</i></button>';
-    }).join('')+'</div></div>';
+    }).join('')+'</div>';
+  }
+  return '<div class="br-home">'+
+    '<div class="br-logo">onion<span>://</span>home</div>'+
+    '<div class="br-sub">bookmarks &middot; live projects and source</div>'+
+    '<div class="br-group">security tools</div>'+cards('tools')+
+    '<div class="br-group">just for fun</div>'+cards('fun')+
+    '</div>';
 }
 function brBlockedHTML(u){
   var host='';try{host=new URL(u).host;}catch(e){}
