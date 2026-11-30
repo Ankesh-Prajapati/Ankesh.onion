@@ -51,6 +51,7 @@ function openWindow(name) {
   if (name === 'skills') setTimeout(animateSkillBars, 100);
   if (name === 'wallpaper') { setTimeout(() => { buildPresetGrid(); initThemeWheel(); }, 60); }
   if (name === 'arcade') Arcade.open();
+  if (name === 'browser') browserEnsure();
   // on phones every window is full-screen, so this toast would cover its content
   if (window.innerWidth > 768) showNotif('Opened', '~/' + name + ' loaded successfully');
 }
@@ -61,6 +62,7 @@ function closeWindow(name) {
   win.style.display = 'none';
   win.classList.remove('minimized', 'maximized', 'focused');
   if (name === 'arcade') Arcade.close();
+  if (name === 'browser') browserClose();
   updateTaskbar();
 }
 
@@ -105,8 +107,8 @@ document.addEventListener('mousedown', (e) => {
 function updateTaskbar() {
   const tasks = document.getElementById('taskbarTasks');
   tasks.innerHTML = '';
-  const wins = ['about', 'skills', 'experience', 'projects', 'certs', 'contact', 'terminal', 'neofetch', 'wallpaper', 'arcade'];
-  const labels = { about: '👤 about', skills: '⚡ skills', experience: '📋 experience', projects: '🛡️ projects', certs: '🎓 certs', contact: '📡 contact', terminal: '💻 terminal', neofetch: '🖥️ neofetch', wallpaper: '🎨 theme', arcade: '🎮 arcade' };
+  const wins = ['about', 'skills', 'experience', 'projects', 'certs', 'contact', 'terminal', 'neofetch', 'wallpaper', 'arcade', 'browser'];
+  const labels = { about: '👤 about', skills: '⚡ skills', experience: '📋 experience', projects: '🛡️ projects', certs: '🎓 certs', contact: '📡 contact', terminal: '💻 terminal', neofetch: '🖥️ neofetch', wallpaper: '🎨 theme', arcade: '🎮 arcade', browser: '🧅 browser' };
   wins.forEach(n => {
     const win = document.getElementById('win-' + n);
     if (!win || win.style.display === 'none') return;
