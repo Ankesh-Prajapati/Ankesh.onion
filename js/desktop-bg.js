@@ -18,6 +18,8 @@ function setWallpaperStyle(style){
 
 function _bgRgb(){return getComputedStyle(document.documentElement).getPropertyValue('--bg-rgb').trim()||"13,17,23";}
 
+function _bgLight(){return document.documentElement.classList.contains('light');}
+
 function _bgResize(){
   var cv=_bgCanvas;
   _bgW=cv.width=cv.offsetWidth||window.innerWidth;
@@ -42,7 +44,7 @@ function _bgResize(){
 function _drawMatrix(accent){
   var ctx=_bgCtx;
   ctx.font=MATRIX_FONT+"px monospace";
-  ctx.fillStyle="rgba("+accent+",0.5)";
+  ctx.fillStyle="rgba("+accent+","+(_bgLight()?0.9:0.5)+")";
   for(var i=0;i<_bgDrops.length;i++){
     if(_bgDrops[i]===null)continue;
     var text=MATRIX_CHARS[Math.floor(Math.random()*MATRIX_CHARS.length)];
@@ -87,7 +89,7 @@ function _drawNetwork(accent){
     parent[ri]=rj;
     degree[i]++;degree[j]++;
     var a=particles[i],b=particles[j];
-    var op=0.32-0.2*(dist/NET_CONNECT_DIST);
+    var op=(0.32-0.2*(dist/NET_CONNECT_DIST))*(_bgLight()?1.8:1);
     ctx.beginPath();
     ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
     ctx.strokeStyle="rgba("+accent+","+op+")";

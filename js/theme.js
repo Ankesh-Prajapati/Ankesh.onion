@@ -217,6 +217,9 @@ function applyThemeColor(hex, silent) {
   root.style.setProperty("--accent", hex);
   root.style.setProperty("--accent2", hex);
   root.style.setProperty("--accent-rgb", hexToRgb(hex));
+  // the untouched pick, for things that stay dark in light mode (ROOTBOY screen)
+  root.style.setProperty("--accent-raw", picked);
+  root.style.setProperty("--accent-raw-rgb", hexToRgb(picked));
   // Window shadow updates automatically via --accent-rgb
   // Border tint for focused windows - handled by rgba(var(--accent-rgb))
   // Update slider thumb color

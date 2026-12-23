@@ -66,10 +66,23 @@ html.light #desktop::after{background:none;}
 html.light #taskbar{background:rgba(248,249,251,0.92);}
 html.light #startMenu{background:rgba(255,255,255,0.97);box-shadow:0 -4px 30px rgba(31,35,40,0.14);}
 html.light #ctxMenu,html.light .notif{box-shadow:0 10px 30px rgba(31,35,40,0.15);}
-html.light #desktopIcons{background:rgba(248,249,251,0.97)!important;}
+@media (max-width:768px){html.light #desktopIcons{background:rgba(248,249,251,0.97)!important;}}
 html.light .icon-label{color:#1f2328;text-shadow:0 1px 4px rgba(255,255,255,0.9);}
 html.light .chip,html.light .project-card,html.light .cert-item,html.light .contact-item{background:rgba(246,248,250,0.9);}
 html.light .br-url{background:#fff;}
 html.light [data-tip]:hover::after{background:#fff;}
 .mode-swatch{border:1px solid var(--border);box-shadow:none!important;border-radius:6px;}
 html.light #deskClockTime{text-shadow:none!important;}
+html.light .neofetch-body{background:var(--panel);}
+/* ROOTBOY: light shell, but its screen stays dark so it keeps the bright accent */
+html.light .arc-device{--accent:var(--accent-raw,#00ff9d);--accent-rgb:var(--accent-raw-rgb,0,255,157);
+  --sh1:#eceff2;--sh2:#cdd3d9;--sh-edge:#a9b2bb;--hl:rgba(255,255,255,.95);--circ:.2;}
+html.light .arc-device[data-shell="glass"]{--sh1:rgba(240,244,247,.62);--sh2:rgba(205,212,219,.78);}
+html.light .arc-device[data-shell="neon"]{--sh1:color-mix(in srgb,var(--accent) 30%,#f1f3f5);--sh2:color-mix(in srgb,var(--accent) 16%,#d5dbe0);}
+html.light .arc-top{box-shadow:inset 0 1px 0 var(--hl),inset 0 -.3em 0 rgba(0,0,0,.08),inset 0 0 0 1px var(--sh-edge),0 .8em 1.6em rgba(31,35,40,.22);}
+html.light .arc-pad{box-shadow:inset 0 1px 0 var(--hl),inset 0 -.35em 0 rgba(0,0,0,.1),inset 0 0 0 1px var(--sh-edge),0 .8em 1.6em rgba(31,35,40,.18);}
+html.light .arc-mini-b span{color:#5b6670;}
+
+/* light mode: the dark screen flips to a light LCD (invert lightness, rotate hue back so colours keep their hue) */
+html.light .arc-screen{filter:invert(1) hue-rotate(180deg) saturate(1.15);}
+html.light .arc-bezel{background:linear-gradient(180deg,#5d6873,#48525c);box-shadow:inset 0 .4em .8em rgba(0,0,0,.35),0 1px 0 var(--hl);}

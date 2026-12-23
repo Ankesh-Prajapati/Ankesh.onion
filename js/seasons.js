@@ -51,7 +51,7 @@ function burst(add,x,y,colors,n,speed,opt){
   }
 }
 var FX={
-  snow:{rate:38,pile:true,prefill:90,spawn:function(W){return {x:rnd(-20,W),y:-8,vx:rnd(4,14),vy:rnd(75,135),r:rnd(1,3.2),sw:rnd(0,6.28),swA:rnd(8,22),kind:'flake'};}},
+  snow:{rate:38,pile:true,prefill:90,spawn:function(W){return {x:rnd(-20,W),y:-8,vx:rnd(4,14),vy:rnd(75,135),r:rnd(.8,2.2),sw:rnd(0,6.28),swA:rnd(8,22),kind:'flake'};}},
   rain:{rate:110,spawn:function(W){return {x:rnd(0,W+150),y:-30,vx:-110,vy:rnd(750,950),len:rnd(12,22),kind:'drop'};}},
   leaves:{rate:5,spawn:function(W){return {x:rnd(0,W),y:-20,vx:rnd(-10,20),vy:rnd(40,75),sw:rnd(0,6.28),swA:rnd(30,60),rot:rnd(0,6.28),vr:rnd(-2,2),r:rnd(6,10),color:any(['#e8711c','#c2410c','#f59e0b','#b45309','#dc2626']),kind:'leaf'};}},
   petals:{rate:9,spawn:function(W){return {x:rnd(-40,W),y:-10,vx:rnd(15,35),vy:rnd(35,60),sw:rnd(0,6.28),swA:rnd(20,40),rot:rnd(0,6.28),vr:rnd(-3,3),r:rnd(3,6),color:any(['#f9a8d4','#fbcfe8','#f472b6','#fce7f3']),kind:'leaf'};}},
@@ -71,7 +71,9 @@ function rocket(W,H){return {x:rnd(W*.1,W*.9),y:H,vx:rnd(-30,30),vy:-rnd(H*.85,H
 function drawP(ctx,p,t){
   ctx.fillStyle=p.color||'#fff';
   switch(p.kind){
-    case 'flake':ctx.fillStyle=light()?'#ffffff':'rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill();break;
+    case 'flake':ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);
+      if(light()){ctx.fillStyle='#ffffff';ctx.fill();ctx.strokeStyle='rgba(90,120,150,.55)';ctx.lineWidth=.8;ctx.stroke();}
+      else{ctx.fillStyle='rgba(255,255,255,.9)';ctx.fill();}break;
     case 'drop':ctx.strokeStyle=light()?'rgba(40,90,150,.45)':'rgba(170,200,255,.55)';ctx.lineWidth=1.2;ctx.beginPath();
       ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+p.vx*p.len/p.vy,p.y-p.len);ctx.stroke();break;
     case 'leaf':ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(1,Math.abs(Math.cos(p.rot*1.7))*.6+.4);
@@ -102,7 +104,9 @@ function drawP(ctx,p,t){
 }
 
 // ── player ──
-var SPAWN_END=6.5,FADE_AT=8.5,END=10,run=null;
+var SPAWN_END=6.5,FADE_AT=8.5,END=10,run=null,mouse={x:-999,y:-999};
+addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;},{passive:true});
+addEventListener('pointerleave',function(){mouse.x=mouse.y=-999;});
 function groundY(){
   var dock=document.getElementById('desktopIcons'),tb=document.getElementById('taskbar');
   var g=tb?tb.getBoundingClientRect().top:innerHeight;
@@ -116,30 +120,47 @@ function play(id){
   stop();
   var fx=FX[o.fx],cv=document.createElement('canvas'),ctx=cv.getContext('2d');
   cv.className='fx-canvas';document.body.appendChild(cv);
-  var dpr=Math.min(2,devicePixelRatio||1),W,H,G,pile,ps=[],acc=0,t0=performance.now(),last=t0;
+  var dpr=Math.min(2,devicePixelRatio||1),W,H,G,pile,ps=[],acc=0,t0=performance.now(),last=t0,t=0;
   function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;G=groundY();pile=new Float32Array(Math.ceil(W/4)+1);}
   size();
   function add(p){if(ps.length<420){p.max=p.life;ps.push(p);}}
   // start mid-fall so it's already snowing/raining when the effect appears
   for(var f=0;f<(fx.prefill||0);f++){var q=fx.spawn.call(fx,W,G,add);if(q){q.y=rnd(0,G*.85);add(q);}}
-  run={cv:cv,raf:0,onresize:size};
-  addEventListener('resize',size);
-  (function frame(now){
-    var dt=Math.min(.05,(now-last)/1000),t=(now-t0)/1000;last=now;
-    if(t>=END){stop();return;}
+  run={cv:cv,raf:0,onresize:function(){size();if(!run.raf)frame(performance.now());},
+    // click on empty desktop: throw a handful of whatever is falling (fireworks burst right there)
+    poke:function(x,y){
+      var n0=ps.length;
+      if(fx.colors)burst(add,x,y,fx.colors,50,rnd(150,220),{g:90,drag:1.1,life:1.5,r:[1,2.2],multi:true});
+      else if(fx===FX.holi)burst(add,x,y,['#ff3d9a','#ffd400','#22c55e','#2f80ed','#a855f7','#ff7a00'],40,240,{g:30,drag:2.2,life:2,r:[4,12],kind:'puff'});
+      else for(var k=0;k<14;k++){var p=fx.spawn.call(fx,W,G,add);if(!p)continue;
+        p.x=x;p.y=y;p.vy0=p.vy;p.vy=-rnd(80,220);p.vx=rnd(-160,160);p.g=420;p.thrown=true;add(p);}
+      for(var q=n0;q<ps.length;q++)ps[q].thrown=true;
+      if(!run.raf){last=performance.now();frame(last);}
+    }};
+  addEventListener('resize',run.onresize);
+  function frame(now){
+    var dt=Math.min(.05,Math.max(0,(now-last)/1000));t=(now-t0)/1000;last=now;run.raf=0;
+    if(t>=END&&!fx.pile&&!ps.length){stop();return;}
     if(t<SPAWN_END){
       acc+=fx.rate*Math.min(1,t/1.2)*dt;
       while(acc>=1){acc--;var p=fx.spawn.call(fx,W,G,add);if(p)add(p);}
     }
+    // the timed show fades out; flakes thrown by clicks afterwards stay solid
+    var fade=t<FADE_AT||t>=END+.05?1:Math.max(0,(END-t)/(END-FADE_AT));
+    if(t>=END&&!run.ended){run.ended=true;ps=ps.filter(function(p){return p.thrown;});}
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     ctx.save();ctx.beginPath();ctx.rect(0,0,W,G);ctx.clip();
-    ctx.globalAlpha=t<FADE_AT?1:Math.max(0,(END-t)/(END-FADE_AT));
-    var base=ctx.globalAlpha;
     if(fx.glow)ctx.globalCompositeOperation=light()?'source-over':'lighter';
     for(var i=ps.length-1;i>=0;i--){
       var p=ps[i];
       if(p.drag){var k=Math.max(0,1-p.drag*dt);p.vx*=k;p.vy*=k;}
       p.vy+=(p.g||0)*dt;
+      if(p.vy0!==undefined&&p.vy>=p.vy0){p.vy=p.vy0;p.g=0;p.vx*=.9;delete p.vy0;}
+      // drift away from the cursor
+      if(p.kind!=='rocket'&&p.kind!=='spark'&&p.kind!=='puff'){
+        var dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
+        if(d2<8100&&d2>1){var d=Math.sqrt(d2),f=(1-d/90)*520*dt;p.x+=dx/d*f;p.y+=dy/d*f*.6;}
+      }
       p.x+=(p.vx+(p.swA?Math.sin(t*1.6+p.sw)*p.swA:0))*dt;p.y+=p.vy*dt;
       if(p.vr)p.rot+=p.vr*dt;
       if(p.life!==undefined&&(p.life-=dt)<=0){ps.splice(i,1);continue;}
@@ -149,29 +170,31 @@ function play(id){
         continue;
       }
       if(p.kind==='drop'&&p.y>=G-2){ps.splice(i,1);
-        for(var d=0;d<2;d++)add({x:p.x,y:G-2,vx:rnd(-50,50),vy:-rnd(60,120),g:600,life:.3,r:1,color:light()?'rgba(40,90,150,.5)':'rgba(170,200,255,.7)'});continue;}
+        for(var s=0;s<2;s++)add({x:p.x,y:G-2,vx:rnd(-50,50),vy:-rnd(60,120),g:600,life:.3,r:1,color:light()?'rgba(40,90,150,.5)':'rgba(170,200,255,.7)'});continue;}
       if(fx.pile&&p.kind==='flake'){
         var c=Math.max(0,Math.min(pile.length-1,Math.floor(p.x/4)));
         if(p.y>=G-pile[c]){
-          for(var o=-2;o<=2;o++)if(pile[c+o]!==undefined)pile[c+o]=Math.min(18,pile[c+o]+p.r*(3-Math.abs(o)));
+          for(var o2=-2;o2<=2;o2++)if(pile[c+o2]!==undefined)pile[c+o2]=Math.min(10,pile[c+o2]+p.r*(1.6-Math.abs(o2)*.5));
           ps.splice(i,1);continue;
         }
       }
       if(p.y>G+30||p.y<-60&&p.vy<0||p.x<-80||p.x>W+80){ps.splice(i,1);continue;}
-      ctx.globalAlpha=base;drawP(ctx,p,t);
+      ctx.globalAlpha=p.thrown?1:fade;drawP(ctx,p,t);
     }
     if(fx.pile){
-      if(t>FADE_AT)for(var j=0;j<pile.length;j++)pile[j]*=Math.max(0,1-dt*1.2);
-      ctx.globalAlpha=base;ctx.globalCompositeOperation='source-over';
-      ctx.fillStyle='#f4f8fb';
-      if(light()){ctx.shadowColor='rgba(70,100,130,.35)';ctx.shadowBlur=6;}
+      // the drift stays on the taskbar after the snowfall ends
+      ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+      ctx.fillStyle=light()?'#ffffff':'#eef4f8';
+      ctx.shadowColor=light()?'rgba(70,100,130,.45)':'rgba(255,255,255,.25)';ctx.shadowBlur=light()?5:4;
       ctx.beginPath();ctx.moveTo(0,G);
       for(var j=0;j<pile.length;j++){var a=(pile[j-1]||pile[j])*.25+pile[j]*.5+(pile[j+1]||pile[j])*.25;ctx.lineTo(j*4,G-a);}
       ctx.lineTo(W,G);ctx.closePath();ctx.fill();
     }
     ctx.restore();
-    run.raf=requestAnimationFrame(frame);
-  })(t0);
+    // once the show is over, sleep until a click throws more
+    if(t<END||ps.length)run.raf=requestAnimationFrame(frame);
+  }
+  frame(t0);
   return o;
 }
 function stop(){
@@ -179,6 +202,11 @@ function stop(){
   cancelAnimationFrame(run.raf);removeEventListener('resize',run.onresize);
   run.cv.remove();run=null;
 }
+addEventListener('pointerdown',function(e){
+  if(!run||e.button>0)return;
+  var tg=e.target;
+  if(tg.closest&&tg.closest('#desktop')&&!tg.closest('.window,.icon,#deskClock'))run.poke(e.clientX,e.clientY);
+});
 
 window.playOccasion=play;
 window.occasionList=function(){return OCCASIONS.map(function(o){return o.id;});};

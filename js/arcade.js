@@ -18,7 +18,7 @@ var Arcade=(function(){
   function put(k,v){try{localStorage.setItem(k,v);}catch(e){}}
   function pad(n,l){n=String(Math.max(0,Math.floor(n||0)));while(n.length<(l||5))n='0'+n;return n;}
   function readAccent(){
-    var cs=getComputedStyle(document.documentElement);
+    var cs=getComputedStyle(document.getElementById('arcDevice')||document.documentElement);
     A.hex=(cs.getPropertyValue('--accent')||'#00ff9d').trim();
     A.rgb=(cs.getPropertyValue('--accent-rgb')||'0,255,157').replace(/\s/g,'');
   }
