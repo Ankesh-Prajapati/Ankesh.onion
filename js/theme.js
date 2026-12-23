@@ -201,8 +201,17 @@ function hexToRgb(hex){
   return r+","+g+","+b;
 }
 let _currentAccentHex="#00ff9d";
+// neon accents vanish on a light background: darken until they read as text
+function accentForMode(hex){
+  if(!document.documentElement.classList.contains("light"))return hex;
+  let c=[1,3,5].map(i=>parseInt(hex.substr(i,2),16));
+  for(let k=0;k<25&&(.2126*c[0]+.7152*c[1]+.0722*c[2])/255>.36;k++)c=c.map(v=>Math.round(v*.88));
+  return "#"+c.map(v=>v.toString(16).padStart(2,"0")).join("");
+}
 function applyThemeColor(hex, silent) {
   _currentAccentHex=hex;
+  const picked=hex;
+  hex=accentForMode(hex);
   const root=document.documentElement;
   // Core accent
   root.style.setProperty("--accent", hex);
@@ -229,8 +238,8 @@ function applyThemeColor(hex, silent) {
     ::-webkit-scrollbar-thumb{background:rgba(var(--accent-rgb),0.3)!important;}
   `;
   if(!silent){
-    try{localStorage.setItem("accentColor",hex);}catch(e){}
-    showNotif("Theme","Accent → "+hex);
+    try{localStorage.setItem("accentColor",picked);}catch(e){}
+    showNotif("Theme","Accent → "+picked);
   }
   window.dispatchEvent(new CustomEvent("themechange", { detail: { hex: hex } }));
 }
@@ -238,9 +247,30 @@ function applyThemeColor(hex, silent) {
 (function(){
   try{
     const saved=localStorage.getItem("accentColor");
-    if(saved&&/^#[0-9a-fA-F]{6}$/.test(saved))applyThemeColor(saved,true);
+    if(saved&&/^#[0-9a-fA-F]{6}$/.test(saved))_currentAccentHex=saved;
   }catch(e){}
+  applyThemeColor(_currentAccentHex,true);
 })();
+
+// ── light / dark desktop ──
+const MODE_ICONS={
+  light:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  dark:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>'
+};
+function setUiMode(mode){
+  mode=mode==="light"?"light":"dark";
+  document.documentElement.classList.toggle("light",mode==="light");
+  try{localStorage.setItem("uiMode",mode);}catch(e){}
+  applyThemeColor(_currentAccentHex,true);
+  if(typeof setWallpaperStyle==="function")setWallpaperStyle(_bgStyle);
+  const m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.content=mode==="light"?"#eef1f5":"#0d1117";
+  const b=document.getElementById("trayMode");
+  if(b){b.innerHTML=MODE_ICONS[mode];b.title=mode==="light"?"Switch to dark mode":"Switch to light mode";}
+  document.querySelectorAll("#uiModeGrid .preset-btn").forEach(x=>x.classList.toggle("active",x.dataset.mode===mode));
+}
+function toggleUiMode(){setUiMode(document.documentElement.classList.contains("light")?"dark":"light");}
+document.addEventListener("DOMContentLoaded",()=>setUiMode(document.documentElement.classList.contains("light")?"light":"dark"));
 
 function applyCustomTheme() {
   const hex=hsbToHex(_wheelHue,_wheelSat,_wheelBrt);

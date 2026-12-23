@@ -13,8 +13,10 @@ function setWallpaperStyle(style){
   _bgStyle=style==="network"?"network":"matrix";
   try{localStorage.setItem("wallpaperStyle",_bgStyle);}catch(e){}
   // hard-clear so the previous style's trail doesn't linger/ghost through the switch
-  if(_bgCtx){_bgCtx.fillStyle="#0d1117";_bgCtx.fillRect(0,0,_bgW,_bgH);}
+  if(_bgCtx){_bgCtx.fillStyle="rgb("+_bgRgb()+")";_bgCtx.fillRect(0,0,_bgW,_bgH);}
 }
+
+function _bgRgb(){return getComputedStyle(document.documentElement).getPropertyValue('--bg-rgb').trim()||"13,17,23";}
 
 function _bgResize(){
   var cv=_bgCanvas;
@@ -124,7 +126,7 @@ function _bgDraw(ts){
   var accent=getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim()||"0,255,157";
 
   if(_bgStyle==="network"){
-    _bgCtx.fillStyle="rgba(13,17,23,0.15)";
+    _bgCtx.fillStyle="rgba("+_bgRgb()+",0.15)";
     _bgCtx.fillRect(0,0,_bgW,_bgH);
     _drawNetwork(accent);
     return;
@@ -133,7 +135,7 @@ function _bgDraw(ts){
   // matrix rain runs at a fixed ~30fps pace to match the classic rain cadence
   if(ts-_bgLastTick<33)return;
   _bgLastTick=ts;
-  _bgCtx.fillStyle="rgba(13,17,23,0.15)";
+  _bgCtx.fillStyle="rgba("+_bgRgb()+",0.15)";
   _bgCtx.fillRect(0,0,_bgW,_bgH);
   _drawMatrix(accent);
 }

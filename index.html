@@ -178,6 +178,7 @@
 <link rel="stylesheet" href="css/arcade.css">
 <link rel="stylesheet" href="css/animations.css">
 <link rel="stylesheet" href="css/responsive.css">
+<script>try{if(localStorage.getItem("uiMode")==="light")document.documentElement.classList.add("light");}catch(e){}</script>
 </head>
 <body>
 
@@ -365,21 +366,21 @@
 ">
   <div id="deskClockTime" style="
     font-size:2.8rem;font-weight:700;
-    color:rgba(0,255,157,0.85);
-    text-shadow:0 0 20px rgba(0,255,157,0.4),0 0 40px rgba(0,255,157,0.15);
+    color:rgba(var(--accent-rgb),0.85);
+    text-shadow:0 0 20px rgba(var(--accent-rgb),0.4),0 0 40px rgba(var(--accent-rgb),0.15);
     line-height:1;letter-spacing:0.04em;
   ">00:00:00</div>
   <div id="deskClockDate" style="
-    font-size:0.72rem;color:rgba(0,255,157,0.45);
+    font-size:0.72rem;color:rgba(var(--accent-rgb),0.45);
     margin-top:5px;letter-spacing:0.16em;
   ">MON, JAN 01 2025</div>
   <div id="deskClockSec" style="
     margin-top:6px;height:2px;width:100%;
-    background:rgba(0,255,157,0.08);border-radius:1px;overflow:hidden;
+    background:rgba(var(--accent-rgb),0.08);border-radius:1px;overflow:hidden;
   ">
     <div id="deskClockSecBar" style="
       height:100%;width:0%;
-      background:rgba(0,255,157,0.5);
+      background:rgba(var(--accent-rgb),0.5);
       border-radius:1px;transition:width 0.95s linear;
     "></div>
   </div>
@@ -394,6 +395,10 @@
   <div class="taskbar-tasks" id="taskbarTasks"></div>
   <div class="taskbar-sep"></div>
   <div class="taskbar-tray">
+    <!-- Today's season / festival: click to replay its effect (js/seasons.js) -->
+    <span class="tray-icon" id="trayFx" onclick="playOccasion()"></span>
+    <!-- Light / dark -->
+    <span class="tray-icon" id="trayMode" onclick="toggleUiMode()"></span>
     <!-- WiFi -->
     <span class="tray-icon" title="WiFi: Connected" id="trayWifi">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -952,6 +957,15 @@
     <div class="win-content">
       <div class="section-title"><span>$</span> gsettings set org.gnome.desktop accent-color</div>
 
+      <!-- Dark / light desktop -->
+      <div class="theme-section">
+        <div class="theme-section-title">Appearance</div>
+        <div class="preset-grid" id="uiModeGrid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="preset-btn" data-mode="dark" onclick="setUiMode('dark')"><div class="preset-swatch mode-swatch" style="background:#0d1117;"></div><div class="preset-name">Dark</div></div>
+          <div class="preset-btn" data-mode="light" onclick="setUiMode('light')"><div class="preset-swatch mode-swatch" style="background:#eef1f5;"></div><div class="preset-name">Light</div></div>
+        </div>
+      </div>
+
       <!-- Wallpaper style -->
       <div class="theme-section">
         <div class="theme-section-title">Background Style</div>
@@ -1103,6 +1117,7 @@
 <script src="js/cursor.js"></script>
 <script src="js/decrypt.js"></script>
 <script src="js/scrollbars.js"></script>
+<script src="js/seasons.js"></script>
 <script src="js/loader.js"></script>
 
 </body>

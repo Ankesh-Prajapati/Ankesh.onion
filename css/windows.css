@@ -179,7 +179,7 @@
 .contact-pgp-fp:hover{color:var(--accent);}
 
 /* Onion browser */
-.br-body{background:#0a0d11;}
+.br-body{background:var(--bg);}
 .br-bar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--panel-header);border-bottom:1px solid var(--border);flex-shrink:0;}
 .br-btn{width:30px;height:28px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text);
   font-family:inherit;font-size:0.95rem;cursor:pointer;flex-shrink:0;transition:all .15s;}

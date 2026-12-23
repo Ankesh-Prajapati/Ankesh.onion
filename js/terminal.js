@@ -156,7 +156,7 @@ function initTerminal(){
     } else if(e.key==="Tab"){
       e.preventDefault();
       var p=_tv.toLowerCase().trimStart();
-      var opts=["help","whoami","pwd","ls","ls -la","clear","exit","scan","hack ","open ","cat .secrets","about","skills","experience","projects","certs","contact"];
+      var opts=["help","whoami","pwd","ls","ls -la","clear","exit","scan","hack ","open ","cat .secrets","celebrate","theme light","theme dark","about","skills","experience","projects","certs","contact"];
       var m=opts.find(function(o){return o.startsWith(p)&&o!==p;});
       if(m){_tv=m;ta.value=m;termSync();}
     } else if(e.ctrlKey&&e.key==="c"){
@@ -210,6 +210,7 @@ function handleTermCmd(cmd){
     printTerm('<span class="t-muted">available commands:</span>');
     printTerm('  <span class="t-green">about</span>  <span class="t-green">skills</span>  <span class="t-green">experience</span>  <span class="t-green">projects</span>  <span class="t-green">certs</span>  <span class="t-green">contact</span>');
     printTerm('  <span class="t-green">whoami</span>  <span class="t-green">pwd</span>  <span class="t-green">ls</span>  <span class="t-green">clear</span>  <span class="t-green">exit</span>  <span class="t-green">scan</span>');
+    printTerm('  <span class="t-green">celebrate [occasion]</span>  <span class="t-green">theme light|dark</span>');
     printTerm('  <span class="t-green">hack &lt;target&gt;</span>  <span class="t-muted">e.g. hack nasa.gov</span>');
     printTerm('  <span class="t-green">open &lt;window&gt;</span>  <span class="t-muted">e.g. open about</span>');
     printTerm('  <span class="t-muted">Tab</span> autocomplete  ·  <span class="t-muted">↑↓</span> history  ·  <span class="t-muted">Ctrl+C</span> cancel');
@@ -243,6 +244,12 @@ function handleTermCmd(cmd){
     if(files[f])handleTermCmd(files[f]);
     else if(f==="projects/"||f==="projects")printTerm('<span class="t-red">cat: projects/: Is a directory</span>');
     else printTerm(`<span class="t-red">cat: ${escHtml(f||'missing operand')}: No such file or directory</span>`);
+  } else if(c==="celebrate"||c.startsWith("celebrate ")){
+    const o=playOccasion(c.slice(10).trim()||undefined);
+    if(o)printTerm('<span class="t-green">▶</span> playing <span class="t-yellow">'+o.id+'</span> <span class="t-muted">(try: '+occasionList().join(', ')+')</span>');
+    else printTerm('<span class="t-red">unknown occasion.</span> <span class="t-muted">try: '+occasionList().join(', ')+'</span>');
+  } else if(c==="theme light"||c==="theme dark"){
+    setUiMode(c.slice(6));printTerm('<span class="t-green">✓</span> desktop set to '+c.slice(6)+' mode');
   } else if(c==="scan"){
     runScan();
   } else if(c.startsWith("open ")){

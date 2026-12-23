@@ -39,18 +39,4 @@ setInterval(()=>{
   tickClock();
   setInterval(tickClock, 1000);
 
-  // Keep clock color synced with theme
-  var _origApply = window.applyThemeColor;
-  window.applyThemeColor = function(hex){
-    if(_origApply) _origApply(hex);
-    var tEl = document.getElementById('deskClockTime');
-    var dEl = document.getElementById('deskClockDate');
-    var bar = document.getElementById('deskClockSecBar');
-    var bg  = document.getElementById('deskClockSec');
-    function hexToRgba(h,a){ var r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16); return 'rgba('+r+','+g+','+b+','+a+')'; }
-    if(tEl){ tEl.style.color = hexToRgba(hex,0.85); tEl.style.textShadow = '0 0 20px '+hexToRgba(hex,0.4)+',0 0 40px '+hexToRgba(hex,0.15); }
-    if(dEl) dEl.style.color = hexToRgba(hex,0.45);
-    if(bar) bar.style.background = hexToRgba(hex,0.5);
-    if(bg)  bg.style.background  = hexToRgba(hex,0.08);
-  };
 })();

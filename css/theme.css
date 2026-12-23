@@ -54,3 +54,22 @@
 .apply-theme-btn:active{transform:none;}
 
 /* Context menu */
+
+/* ── Light desktop (tray toggle, html.light) ── */
+html.light{
+  --bg:#eef1f5;--bg-rgb:238,241,245;--taskbar:#f8f9fb;--panel:#ffffff;--panel-header:#f3f5f8;
+  --border:#d0d7de;--text:#1f2328;--muted:#59636e;--highlight:#0969da;--danger:#cf222e;--amber:#9a6700;
+  --window-shadow:0 18px 50px rgba(31,35,40,0.16),0 0 0 1px rgba(var(--accent-rgb),0.3);
+  color-scheme:light;
+}
+html.light #desktop::after{background:none;}
+html.light #taskbar{background:rgba(248,249,251,0.92);}
+html.light #startMenu{background:rgba(255,255,255,0.97);box-shadow:0 -4px 30px rgba(31,35,40,0.14);}
+html.light #ctxMenu,html.light .notif{box-shadow:0 10px 30px rgba(31,35,40,0.15);}
+html.light #desktopIcons{background:rgba(248,249,251,0.97)!important;}
+html.light .icon-label{color:#1f2328;text-shadow:0 1px 4px rgba(255,255,255,0.9);}
+html.light .chip,html.light .project-card,html.light .cert-item,html.light .contact-item{background:rgba(246,248,250,0.9);}
+html.light .br-url{background:#fff;}
+html.light [data-tip]:hover::after{background:#fff;}
+.mode-swatch{border:1px solid var(--border);box-shadow:none!important;border-radius:6px;}
+html.light #deskClockTime{text-shadow:none!important;}
