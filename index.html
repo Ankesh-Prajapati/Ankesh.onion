@@ -178,7 +178,13 @@
 <link rel="stylesheet" href="css/arcade.css">
 <link rel="stylesheet" href="css/animations.css">
 <link rel="stylesheet" href="css/responsive.css">
-<script>try{if(localStorage.getItem("uiMode")==="light")document.documentElement.classList.add("light");}catch(e){}</script>
+<link rel="stylesheet" href="css/phone.css">
+<script>try{if(localStorage.getItem("uiMode")==="light")document.documentElement.classList.add("light");}catch(e){}
+/* phones and tablets, either way up, get the phone layout */
+function isPhone(){return document.documentElement.classList.contains("phone");}
+(function(){var q=matchMedia("(max-width:768px),(pointer:coarse) and (hover:none) and (max-width:1400px)");
+function set(){document.documentElement.classList.toggle("phone",q.matches);}
+set();q.addEventListener("change",set);})();</script>
 </head>
 <body>
 
@@ -273,6 +279,7 @@
       <div class="boot-label">ankesh@root: boot</div>
     </div>
     <div class="boot-lines" id="bootLines"></div>
+    <div class="boot-phone"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>ANKESH-OS</b><i></i></div>
   </div>
 </div>
 
@@ -388,8 +395,32 @@
 
 </div>
 
+<!-- Phone mode (css/phone.css, js/phone.js): hidden on desktop -->
+<div class="ph" id="phWidget">
+  <div class="ph-clock"></div>
+  <div class="ph-date"></div>
+  <div class="ph-role">Ankesh Prajapati · Security Analyst</div>
+</div>
+<div class="ph" id="phShade" role="region" aria-label="Notifications">
+  <div class="ph-inner">
+    <div class="ph-head"><div class="ph-clock"></div><div class="ph-date"></div></div>
+    <div class="ph-tiles" id="phTiles"></div>
+    <div class="ph-row"><span>Notifications</span><button type="button" id="phClear">Clear all</button></div>
+    <div class="ph-notes" id="phNotes"></div>
+  </div>
+</div>
+<div class="ph" id="phLock" role="region" aria-label="Lock screen">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+  <div class="ph-clock"></div>
+  <div class="ph-date"></div>
+  <div class="ph-notes" id="phLockNotes"></div>
+  <button type="button" id="phUnlock">Swipe up or tap to unlock</button>
+</div>
+<button type="button" class="ph" id="phHome" aria-label="Home"></button>
+
 <!-- Taskbar -->
 <div id="taskbar">
+  <span id="phTime"></span>
   <button class="taskbar-start" onclick="toggleStartMenu()">⚡ ankesh@root</button>
   <div class="taskbar-sep"></div>
   <div class="taskbar-tasks" id="taskbarTasks"></div>
@@ -1119,6 +1150,7 @@
 <script defer src="js/decrypt.js"></script>
 <script defer src="js/scrollbars.js"></script>
 <script defer src="js/seasons.js"></script>
+<script defer src="js/phone.js"></script>
 <script defer src="js/loader.js"></script>
 
 </body>

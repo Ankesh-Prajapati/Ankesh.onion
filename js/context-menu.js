@@ -11,6 +11,7 @@ function hideStart(){
 }
 function showCtxMenu(e){
   e.preventDefault();
+  if(isPhone())return openWindow("wallpaper"); // long press on the home screen
   const m=document.getElementById("ctxMenu");
   m.style.display="block";
   m.style.left=Math.max(0,Math.min(e.clientX,innerWidth-m.offsetWidth-8))+"px";
@@ -36,6 +37,7 @@ function closeAllWindows(){["about","skills","experience","projects","certs","co
 // ===================== NOTIFICATIONS =====================
 let notifTimeout;
 function showNotif(title,msg){
+  if(isPhone())phoneNotify(title,msg);
   let n=document.querySelector(".notif");
   if(n)n.remove();
   clearTimeout(notifTimeout);

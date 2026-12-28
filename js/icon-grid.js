@@ -13,7 +13,7 @@
   var icons = Array.from(grid.querySelectorAll('.icon'));
 
   // ── MOBILE: leave CSS in charge, no JS positioning ──────────
-  function isMobile(){ return window.innerWidth <= 768; }
+  function isMobile(){ return isPhone(); }
 
   function resetMobile(){
     grid.removeAttribute('style');

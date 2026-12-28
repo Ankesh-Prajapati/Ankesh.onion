@@ -32,6 +32,7 @@
     screen.style.opacity = '0';
     setTimeout(function () {
       if (screen.parentNode) screen.parentNode.removeChild(screen);
+      if (isPhone()) phoneStart();
       initDesktop();
       initDesktopBg();
     }, 250);

@@ -92,6 +92,7 @@ function detectClient(){
 }
 
 function applyIntruderRecon(loc,client){
+  if(isPhone())return phoneNotify("Security alert","Intruder detected: "+loc+" · "+client.browser+" on "+client.os,"🚨");
   var toast=document.getElementById("intruderToast");
   if(!toast)return;
   var originEl=toast.querySelector(".intruder-origin");
@@ -119,6 +120,7 @@ function lookupIntruderRecon(){
 
 setTimeout(showIntruderAlert, 3600);
 function showIntruderAlert() {
+  if(isPhone())return lookupIntruderRecon(); // goes to the notification panel
   // Remove if already exists
   const old = document.getElementById("intruderToast");
   if(old) old.remove();

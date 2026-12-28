@@ -271,9 +271,8 @@
   background:radial-gradient(circle at 40% 35%,#3a424b,#0c0f12);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);}
 .arc-screw.l{left:2.4em;}.arc-screw.r{right:2.4em;}
 
-/* mobile: the console window fills the screen (responsive.css), center the device in it */
-@media (max-width:768px){
-  .window.arc-window{background:radial-gradient(circle at 50% 30%,#10161c,#05070a)!important;align-items:center;justify-content:center;}
-  .arc-device{font-size:min(calc((100vw - 14px) / 25),calc((100vh - 120px) / 48));
-              font-size:min(calc((100vw - 14px) / 25),calc((100dvh - 120px) / 48));}
-}
+/* phone mode: the console app fills the screen, center the device in it */
+html.phone .window.arc-window{background:radial-gradient(circle at 50% 30%,#10161c,#05070a)!important;align-items:center;justify-content:center;}
+html.phone.light .window.arc-window{background:radial-gradient(circle at 50% 30%,#eef3f0,#d3dcd8)!important;}
+html.phone .arc-device{font-size:min(calc((100vw - 14px) / 25),calc((100vh - 72px) / 48),19px);
+  font-size:min(calc((100vw - 14px) / 25),calc((100dvh - 72px) / 48),19px);}

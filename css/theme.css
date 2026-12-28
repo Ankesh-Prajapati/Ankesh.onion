@@ -78,7 +78,6 @@ html.light #taskbar{background:rgba(244,248,246,0.82);border-top-color:rgba(163,
 html.light .tray-icon{opacity:0.75;}
 html.light #startMenu,html.light #ctxMenu,html.light .notif,html.light #intruderToast{
   background:rgba(251,252,251,0.97)!important;box-shadow:var(--window-shadow)!important;}
-@media (max-width:768px){html.light #desktopIcons{background:rgba(238,243,240,0.97)!important;}}
 html.light .icon-label{color:#14211c;font-weight:600;text-shadow:0 0 3px #f4f8f6,0 0 3px #f4f8f6,0 0 8px #f4f8f6;}
 html.light .chip,html.light .project-card,html.light .cert-item,html.light .contact-item{background:#f2f6f4;}
 html.light .br-url{background:#fff;}

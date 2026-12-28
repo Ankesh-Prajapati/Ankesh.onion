@@ -14,7 +14,9 @@ let cascadeIndex = 0;
 
 function initDesktop() {
   // about.sh and neofetch cover the same intro info, so only open one on load.
-  setTimeout(() => {
+  // A phone starts on its lock screen instead.
+  if (isPhone()) document.getElementById('win-about').style.display = 'none';
+  else setTimeout(() => {
     openWindow('about');
     decryptReveal(document.querySelector('.about-name'), 600);
   }, 150);
@@ -44,6 +46,7 @@ function openWindow(name) {
     win.dataset.cascaded = 'true';
   }
 
+  if (isPhone()) growFromIcon(win, name);
   clearTimeout(closeTimers[name]); // reopened while still fading out
   win.classList.remove('closing');
   win.style.display = 'flex';
@@ -55,7 +58,15 @@ function openWindow(name) {
   if (name === 'arcade') Arcade.open();
   if (name === 'browser') browserEnsure();
   // on phones every window is full-screen, so this toast would cover its content
-  if (window.innerWidth > 768) showNotif('Opened', '~/' + name + ' loaded successfully');
+  if (!isPhone()) showNotif('Opened', '~/' + name + ' loaded successfully');
+}
+
+// phone apps open from, and shrink back into, their home screen icon
+function growFromIcon(win, name) {
+  const ic = document.querySelector('#desktopIcons .icon[ondblclick*="' + name + '" i]');
+  if (!ic || !ic.offsetWidth) return;
+  const g = ic.offsetParent || document.body, r = g.getBoundingClientRect();
+  win.style.transformOrigin = (r.left + ic.offsetLeft + ic.offsetWidth / 2) + 'px ' + (r.top + ic.offsetTop) + 'px';
 }
 
 const closeTimers = {};
@@ -131,6 +142,7 @@ document.addEventListener('mousedown', (e) => {
 });
 
 function updateTaskbar() {
+  if (window.phoneSync) phoneSync();
   const tasks = document.getElementById('taskbarTasks');
   tasks.innerHTML = '';
   const wins = ['about', 'skills', 'experience', 'projects', 'certs', 'contact', 'terminal', 'neofetch', 'wallpaper', 'arcade', 'browser'];
@@ -154,6 +166,7 @@ function updateTaskbar() {
 // ===================== DRAG (mouse) =====================
 let dragState = null;
 function startDrag(e, winId) {
+  if (isPhone()) return;
   if (e.target.classList.contains('win-dot')) return;
   const win = document.getElementById(winId);
   if (win.classList.contains('maximized')) return;
@@ -194,6 +207,7 @@ function stopResize() { resizeState = null; document.removeEventListener('mousem
 
 // ===================== DRAG (touch) =====================
 function startDragTouch(e, winId) {
+  if (isPhone()) return;
   if (e.target.classList.contains('win-dot')) return;
   var win = document.getElementById(winId);
   if (!win || win.classList.contains('maximized')) return;

@@ -108,12 +108,9 @@ var SPAWN_END=6.5,FADE_AT=8.5,END=10,run=null,mouse={x:-999,y:-999};
 addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;},{passive:true});
 addEventListener('pointerleave',function(){mouse.x=mouse.y=-999;});
 function groundY(){
-  var dock=document.getElementById('desktopIcons'),tb=document.getElementById('taskbar');
-  var g=tb?tb.getBoundingClientRect().top:innerHeight;
-  // on phones the icons become a full-width dock above the taskbar; on desktop they're a side column
-  var r=dock&&dock.getBoundingClientRect();
-  if(r&&r.width>=innerWidth*.9&&r.top>innerHeight*.5)g=Math.min(g,r.top);
-  return g;
+  if(isPhone())return innerHeight;
+  var tb=document.getElementById('taskbar');
+  return tb?tb.getBoundingClientRect().top:innerHeight;
 }
 function play(id){
   var o=pick(id);if(!o)return false;
