@@ -178,7 +178,7 @@ function buildPresetGrid() {
     btn.className="preset-btn"+(p.hex.toLowerCase()===_currentAccentHex.toLowerCase()?" active":"");
     btn.innerHTML=`<div class="preset-swatch" style="background:${p.hex};box-shadow:0 0 10px ${p.hex};color:${p.hex}"></div><div class="preset-name">${p.name}</div>`;
     btn.onclick=()=>{
-      document.querySelectorAll(".preset-btn").forEach(b=>b.classList.remove("active"));
+      document.querySelectorAll("#presetGrid .preset-btn").forEach(b=>b.classList.remove("active"));
       btn.classList.add("active");
       const {h,s,v}=hexToHSB(p.hex);
       _wheelHue=h;_wheelSat=s;_wheelBrt=v;
@@ -267,7 +267,7 @@ function setUiMode(mode){
   applyThemeColor(_currentAccentHex,true);
   if(typeof setWallpaperStyle==="function")setWallpaperStyle(_bgStyle);
   const m=document.querySelector('meta[name="theme-color"]');
-  if(m)m.content=mode==="light"?"#eef1f5":"#0d1117";
+  if(m)m.content=mode==="light"?"#dfe7e4":"#0d1117";
   const b=document.getElementById("trayMode");
   if(b){b.innerHTML=MODE_ICONS[mode];b.title=mode==="light"?"Switch to dark mode":"Switch to light mode";}
   document.querySelectorAll("#uiModeGrid .preset-btn").forEach(x=>x.classList.toggle("active",x.dataset.mode===mode));
@@ -277,48 +277,47 @@ document.addEventListener("DOMContentLoaded",()=>setUiMode(document.documentElem
 
 function applyCustomTheme() {
   const hex=hsbToHex(_wheelHue,_wheelSat,_wheelBrt);
-  document.querySelectorAll(".preset-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll("#presetGrid .preset-btn").forEach(b=>b.classList.remove("active"));
   applyThemeColor(hex);
 }
 
-const WALLPAPER_STYLES = [
-  {id:"matrix",  name:"Matrix",  icon:`<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-    <text x="1" y="8" font-family="monospace" font-size="7" fill="#00ff9d">1</text>
-    <text x="1" y="17" font-family="monospace" font-size="7" fill="#00ff9d" opacity="0.4">0</text>
-    <text x="8" y="6" font-family="monospace" font-size="7" fill="#00ff9d" opacity="0.8">0</text>
-    <text x="8" y="14" font-family="monospace" font-size="7" fill="#00ff9d">1</text>
-    <text x="14" y="10" font-family="monospace" font-size="7" fill="#00ff9d" opacity="0.6">0</text>
-    <text x="14" y="18" font-family="monospace" font-size="7" fill="#00ff9d" opacity="0.3">1</text>
-  </svg>`},
-  {id:"network", name:"Network", icon:`<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-    <line x1="3" y1="4" x2="16" y2="7" stroke="#00ff9d" stroke-width="1" opacity="0.6"/>
-    <line x1="16" y1="7" x2="9" y2="16" stroke="#00ff9d" stroke-width="1" opacity="0.6"/>
-    <line x1="9" y1="16" x2="3" y2="4" stroke="#00ff9d" stroke-width="1" opacity="0.6"/>
-    <line x1="16" y1="7" x2="18" y2="17" stroke="#00ff9d" stroke-width="1" opacity="0.4"/>
-    <circle cx="3" cy="4" r="1.6" fill="#00ff9d"/>
-    <circle cx="16" cy="7" r="1.6" fill="#00ff9d"/>
-    <circle cx="9" cy="16" r="1.6" fill="#00ff9d"/>
-    <circle cx="18" cy="17" r="1.3" fill="#00ff9d" opacity="0.7"/>
-  </svg>`},
-];
+const WALLPAPER_STYLES=[["matrix","Matrix Rain"],["aurora","Winter Cabin"],["city","City Skyline"],["lighthouse","Lighthouse"],["sunset","Palm Beach"],["neon","Neon Street"],["camp","Campfire"],["palace","Palace"]];
 function buildWallpaperStyleGrid() {
   const grid=document.getElementById("wallpaperStyleGrid");
   if(!grid) return;
   grid.innerHTML="";
-  const current=(typeof localStorage!=="undefined"&&localStorage.getItem("wallpaperStyle"))||"matrix";
-  WALLPAPER_STYLES.forEach(s=>{
-    const btn=document.createElement("div");
-    btn.className="preset-btn"+(s.id===current?" active":"");
-    btn.innerHTML=`<div class="preset-swatch" style="display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.05);box-shadow:none;border-radius:6px;">${s.icon}</div><div class="preset-name">${s.name}</div>`;
+  WALLPAPER_STYLES.forEach(([id,name])=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="preset-btn wall-btn"+(id===_bgStyle?" active":"");
+    btn.innerHTML=`<canvas width="480" height="226" data-wall="${id}" aria-hidden="true"></canvas><span class="preset-name">${name}</span>`;
     btn.onclick=()=>{
-      document.querySelectorAll("#wallpaperStyleGrid .preset-btn").forEach(b=>b.classList.remove("active"));
-      btn.classList.add("active");
-      setWallpaperStyle(s.id);
-      showNotif("Wallpaper","Style → "+s.name);
+      grid.querySelectorAll(".preset-btn").forEach(b=>b.classList.toggle("active",b===btn));
+      setWallpaperStyle(id);
+      showNotif("Wallpaper","Style → "+name);
     };
     grid.appendChild(btn);
   });
 }
+// one still frame per tile, in the current mode and accent
+function drawWallpaperPreviews() {
+  const light=document.documentElement.classList.contains("light");
+  const accent=getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").split(",").map(Number);
+  document.querySelectorAll("#wallpaperStyleGrid canvas").forEach(cv=>{
+    if(cv.dataset.wall!=="matrix"){dotWall(cv,cv.dataset.wall,light,accent,3)(24);return;}
+    const c=cv.getContext("2d");
+    c.fillStyle="rgb("+_bgRgb()+")";c.fillRect(0,0,cv.width,cv.height);
+    c.font="16px monospace";
+    for(let x=0;x<cv.width;x+=16)for(let k=0,head=_aHash(x,1)*20;k<9;k++){
+      c.fillStyle="rgba("+accent+","+(1-k/9)*(light?.9:.6)+")";
+      if(_aHash(x,2)<.5)c.fillText(_aPick(MATRIX_CHARS,_aHash(x,k+3)),x,(head-k)*16);
+    }
+  });
+}
+window.addEventListener("themechange",()=>{
+  const win=document.getElementById("win-wallpaper");
+  if(win&&win.style.display!=="none")drawWallpaperPreviews();
+});
 
 function buildWallpaperPicker() {
   const {h,s,v}=hexToHSB(_currentAccentHex);

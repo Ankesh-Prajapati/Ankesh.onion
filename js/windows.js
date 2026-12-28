@@ -49,7 +49,7 @@ function openWindow(name) {
   focusWindow(win, name);
   updateTaskbar();
   if (name === 'skills') setTimeout(animateSkillBars, 100);
-  if (name === 'wallpaper') { setTimeout(() => { buildPresetGrid(); initThemeWheel(); }, 60); }
+  if (name === 'wallpaper') { setTimeout(() => { buildPresetGrid(); initThemeWheel(); drawWallpaperPreviews(); }, 60); }
   if (name === 'arcade') Arcade.open();
   if (name === 'browser') browserEnsure();
   // on phones every window is full-screen, so this toast would cover its content

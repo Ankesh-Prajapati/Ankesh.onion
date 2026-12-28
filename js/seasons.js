@@ -1,6 +1,6 @@
 // ═════════════════════════════════════════════════════════════════
 // SEASONS & FESTIVALS - a ~10 second effect after boot, picked by date.
-// Nothing persists: the canvas removes itself when the show ends.
+// Settled snow melts away afterwards; everything is gone within a minute.
 // Replay from the tray icon; preview any with ?fx=diwali or the
 // terminal command `celebrate diwali`.
 // ═════════════════════════════════════════════════════════════════
@@ -126,36 +126,25 @@ function play(id){
   function add(p){if(ps.length<420){p.max=p.life;ps.push(p);}}
   // start mid-fall so it's already snowing/raining when the effect appears
   for(var f=0;f<(fx.prefill||0);f++){var q=fx.spawn.call(fx,W,G,add);if(q){q.y=rnd(0,G*.85);add(q);}}
-  run={cv:cv,raf:0,onresize:function(){size();if(!run.raf)frame(performance.now());},
-    // click on empty desktop: throw a handful of whatever is falling (fireworks burst right there)
-    poke:function(x,y){
-      var n0=ps.length;
-      if(fx.colors)burst(add,x,y,fx.colors,50,rnd(150,220),{g:90,drag:1.1,life:1.5,r:[1,2.2],multi:true});
-      else if(fx===FX.holi)burst(add,x,y,['#ff3d9a','#ffd400','#22c55e','#2f80ed','#a855f7','#ff7a00'],40,240,{g:30,drag:2.2,life:2,r:[4,12],kind:'puff'});
-      else for(var k=0;k<14;k++){var p=fx.spawn.call(fx,W,G,add);if(!p)continue;
-        p.x=x;p.y=y;p.vy0=p.vy;p.vy=-rnd(80,220);p.vx=rnd(-160,160);p.g=420;p.thrown=true;add(p);}
-      for(var q=n0;q<ps.length;q++)ps[q].thrown=true;
-      if(!run.raf){last=performance.now();frame(last);}
-    }};
+  run={cv:cv,raf:0,onresize:size};
   addEventListener('resize',run.onresize);
   function frame(now){
-    var dt=Math.min(.05,Math.max(0,(now-last)/1000));t=(now-t0)/1000;last=now;run.raf=0;
-    if(t>=END&&!fx.pile&&!ps.length){stop();return;}
+    // only melting left: ~30fps is plenty
+    if(now-t0>END*1000&&!ps.length&&now-last<30&&now>last){run.raf=requestAnimationFrame(frame);return;}
+    var real=Math.max(0,(now-last)/1000),dt=Math.min(.05,real);t=(now-t0)/1000;last=now;run.raf=0;
     if(t<SPAWN_END){
       acc+=fx.rate*Math.min(1,t/1.2)*dt;
       while(acc>=1){acc--;var p=fx.spawn.call(fx,W,G,add);if(p)add(p);}
     }
-    // the timed show fades out; flakes thrown by clicks afterwards stay solid
-    var fade=t<FADE_AT||t>=END+.05?1:Math.max(0,(END-t)/(END-FADE_AT));
-    if(t>=END&&!run.ended){run.ended=true;ps=ps.filter(function(p){return p.thrown;});}
+    var fade=t<FADE_AT?1:Math.max(0,(END-t)/(END-FADE_AT));
+    if(t>=END)ps=ps.filter(function(p){return p.melt;});
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    ctx.save();ctx.beginPath();ctx.rect(0,0,W,G);ctx.clip();
+    ctx.save();ctx.beginPath();ctx.rect(0,0,W,t>END?H:G);ctx.clip();
     if(fx.glow)ctx.globalCompositeOperation=light()?'source-over':'lighter';
     for(var i=ps.length-1;i>=0;i--){
       var p=ps[i];
       if(p.drag){var k=Math.max(0,1-p.drag*dt);p.vx*=k;p.vy*=k;}
       p.vy+=(p.g||0)*dt;
-      if(p.vy0!==undefined&&p.vy>=p.vy0){p.vy=p.vy0;p.g=0;p.vx*=.9;delete p.vy0;}
       // drift away from the cursor
       if(p.kind!=='rocket'&&p.kind!=='spark'&&p.kind!=='puff'){
         var dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
@@ -178,21 +167,27 @@ function play(id){
           ps.splice(i,1);continue;
         }
       }
-      if(p.y>G+30||p.y<-60&&p.vy<0||p.x<-80||p.x>W+80){ps.splice(i,1);continue;}
-      ctx.globalAlpha=p.thrown?1:fade;drawP(ctx,p,t);
+      if(p.y>G+30&&!p.melt||p.y>H||p.y<-60&&p.vy<0||p.x<-80||p.x>W+80){ps.splice(i,1);continue;}
+      ctx.globalAlpha=p.melt?1:fade;drawP(ctx,p,t);
     }
+    var snowLeft=false;
     if(fx.pile){
-      // the drift stays on the taskbar after the snowfall ends
+      // the drift stays on the taskbar, then melts: thinner, patchy, dripping. All gone about 45s in
+      if(t>END)for(var m=0;m<pile.length;m++){
+        if(!pile[m])continue;
+        pile[m]=Math.max(0,pile[m]-(.46+.1*Math.sin(m*.21)+.05*Math.sin(m*.83))*Math.min(1,real));
+        if(ps.length<300&&Math.random()<dt*.05)add({x:m*4,y:G+rnd(0,2),vx:0,vy:rnd(6,14),g:rnd(20,60),life:rnd(.9,1.6),r:rnd(.8,1.5),color:light()?'rgba(70,130,180,.7)':'rgba(170,210,240,.8)',melt:true});
+      }
       ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
       ctx.fillStyle=light()?'#ffffff':'#eef4f8';
       ctx.shadowColor=light()?'rgba(70,100,130,.45)':'rgba(255,255,255,.25)';ctx.shadowBlur=light()?5:4;
       ctx.beginPath();ctx.moveTo(0,G);
-      for(var j=0;j<pile.length;j++){var a=(pile[j-1]||pile[j])*.25+pile[j]*.5+(pile[j+1]||pile[j])*.25;ctx.lineTo(j*4,G-a);}
-      ctx.lineTo(W,G);ctx.closePath();ctx.fill();
+      for(var j=0;j<pile.length;j++){var a=(pile[j-1]||pile[j])*.25+pile[j]*.5+(pile[j+1]||pile[j])*.25;if(pile[j])snowLeft=true;ctx.lineTo(j*4,G-a);}
+      ctx.lineTo(W,G);ctx.closePath();if(snowLeft)ctx.fill();
     }
     ctx.restore();
-    // once the show is over, sleep until a click throws more
-    if(t<END||ps.length)run.raf=requestAnimationFrame(frame);
+    if(t<END||ps.length||snowLeft)run.raf=requestAnimationFrame(frame);
+    else stop();
   }
   frame(t0);
   return o;
@@ -202,11 +197,6 @@ function stop(){
   cancelAnimationFrame(run.raf);removeEventListener('resize',run.onresize);
   run.cv.remove();run=null;
 }
-addEventListener('pointerdown',function(e){
-  if(!run||e.button>0)return;
-  var tg=e.target;
-  if(tg.closest&&tg.closest('#desktop')&&!tg.closest('.window,.icon,#deskClock'))run.poke(e.clientX,e.clientY);
-});
 
 window.playOccasion=play;
 window.occasionList=function(){return OCCASIONS.map(function(o){return o.id;});};

@@ -129,12 +129,12 @@ function showIntruderAlert() {
     <div style="display:flex;align-items:flex-start;gap:10px;">
       <div style="font-size:1.1rem;flex-shrink:0;margin-top:1px;animation:toastPulse 1s ease-in-out infinite;">⚠</div>
       <div style="flex:1;">
-        <div style="font-size:0.65rem;color:#ff3355;letter-spacing:0.18em;font-weight:700;margin-bottom:3px;">[ SECURITY ALERT ]</div>
-        <div style="font-size:0.78rem;color:#c9d1d9;line-height:1.5;">Intruder detected on network</div>
-        <div class="intruder-origin" style="font-size:0.7rem;color:#6e7681;margin-top:2px;">Origin: <span style="color:var(--accent);font-weight:600;">tracing...</span></div>
-        <div class="intruder-trace" style="font-size:0.62rem;color:#6e7681;margin-top:4px;letter-spacing:0.06em;">IP logged · Tracing route...</div>
+        <div style="font-size:0.65rem;color:var(--danger);letter-spacing:0.18em;font-weight:700;margin-bottom:3px;">[ SECURITY ALERT ]</div>
+        <div style="font-size:0.78rem;color:var(--text);line-height:1.5;">Intruder detected on network</div>
+        <div class="intruder-origin" style="font-size:0.7rem;color:var(--muted);margin-top:2px;">Origin: <span style="color:var(--accent);font-weight:600;">tracing...</span></div>
+        <div class="intruder-trace" style="font-size:0.62rem;color:var(--muted);margin-top:4px;letter-spacing:0.06em;">IP logged · Tracing route...</div>
       </div>
-      <div onclick="document.getElementById('intruderToast').remove()" style="cursor:pointer;color:#6e7681;font-size:0.75rem;padding:2px 4px;opacity:0.6;hover:opacity:1;">✕</div>
+      <div onclick="document.getElementById('intruderToast').remove()" style="cursor:pointer;color:var(--muted);font-size:0.75rem;padding:2px 4px;opacity:0.6;">✕</div>
     </div>
     <div style="margin-top:8px;height:2px;background:rgba(255,51,85,0.15);border-radius:1px;overflow:hidden;">
       <div id="toastProgress" style="height:100%;width:100%;background:linear-gradient(90deg,#ff3355,#ff6b35);border-radius:1px;transition:width linear;"></div>

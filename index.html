@@ -962,14 +962,14 @@
         <div class="theme-section-title">Appearance</div>
         <div class="preset-grid" id="uiModeGrid" style="grid-template-columns:repeat(2,1fr);">
           <div class="preset-btn" data-mode="dark" onclick="setUiMode('dark')"><div class="preset-swatch mode-swatch" style="background:#0d1117;"></div><div class="preset-name">Dark</div></div>
-          <div class="preset-btn" data-mode="light" onclick="setUiMode('light')"><div class="preset-swatch mode-swatch" style="background:#eef1f5;"></div><div class="preset-name">Light</div></div>
+          <div class="preset-btn" data-mode="light" onclick="setUiMode('light')"><div class="preset-swatch mode-swatch" style="background:#dfe7e4;"></div><div class="preset-name">Light</div></div>
         </div>
       </div>
 
       <!-- Wallpaper style -->
       <div class="theme-section">
         <div class="theme-section-title">Background Style</div>
-        <div class="preset-grid" id="wallpaperStyleGrid" style="grid-template-columns:repeat(2,1fr);"></div>
+        <div class="preset-grid" id="wallpaperStyleGrid" style="grid-template-columns:repeat(auto-fill,minmax(115px,1fr));"></div>
       </div>
 
       <!-- Preset swatches -->
@@ -1098,6 +1098,7 @@
 
 <!-- Scripts (order matters: utilities and state first, boot last) -->
 <script defer src="js/favicon.js"></script>
+<script defer src="js/dot-wall.js"></script>
 <script defer src="js/desktop-bg.js"></script>
 <script defer src="js/windows.js"></script>
 <script defer src="js/theme.js"></script>
