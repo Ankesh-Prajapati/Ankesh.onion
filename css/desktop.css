@@ -52,6 +52,15 @@
   max-width:80px;
 }
 
+/* picture wallpapers are busy: put a soft plate behind each icon and the clock */
+@media (min-width:769px){
+  html.scene .icon{background:rgba(var(--bg-rgb),0.78);}
+  html.scene .icon:hover{background:linear-gradient(rgba(var(--accent-rgb),0.18),rgba(var(--accent-rgb),0.18)),rgba(var(--bg-rgb),0.9);}
+}
+html.scene:not(.light) .icon-img{filter:drop-shadow(0 0 1px rgba(255,255,255,0.75));}
+html.scene #deskClock{background:rgba(var(--bg-rgb),0.78);padding:10px 14px;border-radius:10px;margin-left:-8px;}
+html.scene #deskClockDate{color:var(--text)!important;}
+
 /* Taskbar */
 #taskbar{
   position:fixed;bottom:0;left:0;right:0;height:44px;

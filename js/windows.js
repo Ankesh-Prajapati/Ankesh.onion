@@ -69,8 +69,23 @@ function closeWindow(name) {
 function minimizeWindow(name) {
   const win = document.getElementById('win-' + name);
   if (!win) return;
-  win.classList.toggle('minimized');
-  if (name === 'arcade') Arcade.blur();
+  setMinimized(win, name, !win.classList.contains('minimized'));
+}
+
+// Fly the window into (or back out of) its taskbar button.
+function setMinimized(win, name, on) {
+  if (on) {
+    const btn = document.querySelector('.taskbar-task[data-task="' + name + '"]');
+    const b = btn && btn.getBoundingClientRect(), w = win.getBoundingClientRect();
+    if (b && b.width) {
+      win.style.setProperty('--min-x', (b.left + b.width / 2 - w.left - w.width / 2) + 'px');
+      win.style.setProperty('--min-y', (b.top + b.height / 2 - w.top - w.height / 2) + 'px');
+    }
+    if (name === 'arcade') Arcade.blur();
+    win.classList.remove('focused');
+    if (activeWindow === name) activeWindow = null;
+  }
+  win.classList.toggle('minimized', on);
   updateTaskbar();
 }
 
@@ -114,10 +129,11 @@ function updateTaskbar() {
     if (!win || win.style.display === 'none') return;
     const btn = document.createElement('button');
     btn.className = 'taskbar-task' + (activeWindow === n ? ' active' : '');
+    btn.dataset.task = n;
     btn.textContent = labels[n] || n;
     btn.onclick = () => {
-      if (win.classList.contains('minimized')) { win.classList.remove('minimized'); }
-      else if (activeWindow === n) { win.classList.add('minimized'); }
+      if (activeWindow === n && !win.classList.contains('minimized')) return setMinimized(win, n, true);
+      setMinimized(win, n, false);
       focusWindow(win, n);
     };
     tasks.appendChild(btn);

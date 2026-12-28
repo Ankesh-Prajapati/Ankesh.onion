@@ -13,6 +13,7 @@ function _bgValid(style){return Object.hasOwn(DOT_SCENES,style)?style:"matrix";}
 
 function setWallpaperStyle(style){
   _bgStyle=_bgValid(style);
+  document.documentElement.classList.toggle("scene",_bgStyle!=="matrix");
   try{localStorage.setItem("wallpaperStyle",_bgStyle);}catch(e){}
   _bgKey="";
   // hard-clear so the previous style's trail doesn't linger/ghost through the switch
