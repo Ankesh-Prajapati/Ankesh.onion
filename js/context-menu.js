@@ -11,7 +11,7 @@ function hideStart(){
 }
 function showCtxMenu(e){
   e.preventDefault();
-  if(isPhone())return openWindow("wallpaper"); // long press on the home screen
+  if(isPhone())return e.target.closest(".icon")||openWindow("wallpaper"); // long press on the home screen
   const m=document.getElementById("ctxMenu");
   m.style.display="block";
   m.style.left=Math.max(0,Math.min(e.clientX,innerWidth-m.offsetWidth-8))+"px";

@@ -169,23 +169,26 @@
 
 <!-- Styles (loaded in cascade order) -->
 <!-- change ?v= on every release: it stops browsers mixing old and new files -->
-<link rel="stylesheet" href="css/base.css?v=20261228b">
-<link rel="stylesheet" href="css/cursor.css?v=20261228b">
-<link rel="stylesheet" href="css/loader.css?v=20261228b">
-<link rel="stylesheet" href="css/desktop.css?v=20261228b">
-<link rel="stylesheet" href="css/windows.css?v=20261228b">
-<link rel="stylesheet" href="css/terminal.css?v=20261228b">
-<link rel="stylesheet" href="css/theme.css?v=20261228b">
-<link rel="stylesheet" href="css/arcade.css?v=20261228b">
-<link rel="stylesheet" href="css/animations.css?v=20261228b">
-<link rel="stylesheet" href="css/responsive.css?v=20261228b">
-<link rel="stylesheet" href="css/phone.css?v=20261228b">
+<link rel="stylesheet" href="css/base.css?v=20261228c">
+<link rel="stylesheet" href="css/cursor.css?v=20261228c">
+<link rel="stylesheet" href="css/loader.css?v=20261228c">
+<link rel="stylesheet" href="css/desktop.css?v=20261228c">
+<link rel="stylesheet" href="css/windows.css?v=20261228c">
+<link rel="stylesheet" href="css/terminal.css?v=20261228c">
+<link rel="stylesheet" href="css/theme.css?v=20261228c">
+<link rel="stylesheet" href="css/arcade.css?v=20261228c">
+<link rel="stylesheet" href="css/animations.css?v=20261228c">
+<link rel="stylesheet" href="css/responsive.css?v=20261228c">
+<link rel="stylesheet" href="css/phone.css?v=20261228c">
 <script>try{if(localStorage.getItem("uiMode")==="light")document.documentElement.classList.add("light");}catch(e){}
 /* phones and tablets, either way up, get the phone layout */
-function isPhone(){return document.documentElement.classList.contains("phone");}
-(function(){var q=matchMedia("(max-width:768px),(pointer:coarse) and (hover:none) and (max-width:1400px)");
-function set(){document.documentElement.classList.toggle("phone",q.matches);}
-set();q.addEventListener("change",set);})();</script>
+var phoneQuery=matchMedia("(max-width:768px),(pointer:coarse) and (hover:none) and (max-width:1400px)");
+/* asks the query itself: "resize" handlers run before its "change" event */
+function isPhone(){return phoneQuery.matches;}
+(function(){var c=document.documentElement.classList;
+function set(){c.toggle("phone",isPhone());}
+set();if(isPhone())c.add("ph-boot"); // js/phone.js clears it
+phoneQuery.addEventListener("change",set);})();</script>
 </head>
 <body>
 
@@ -1137,31 +1140,31 @@ set();q.addEventListener("change",set);})();</script>
 
 
 <!-- Scripts (order matters: utilities and state first, boot last) -->
-<script defer src="js/favicon.js?v=20261228b"></script>
-<script defer src="js/dot-wall.js?v=20261228b"></script>
-<script defer src="js/desktop-bg.js?v=20261228b"></script>
-<script defer src="js/windows.js?v=20261228b"></script>
-<script defer src="js/theme.js?v=20261228b"></script>
-<script defer src="js/context-menu.js?v=20261228b"></script>
-<script defer src="js/terminal.js?v=20261228b"></script>
-<script defer src="js/clock.js?v=20261228b"></script>
-<script defer src="js/icon-grid.js?v=20261228b"></script>
-<script defer src="js/tray.js?v=20261228b"></script>
-<script defer src="js/konami.js?v=20261228b"></script>
-<script defer src="js/boot-shutdown.js?v=20261228b"></script>
-<script defer src="js/arcade.js?v=20261228b"></script>
-<script defer src="js/snake.js?v=20261228b"></script>
-<script defer src="js/tetris.js?v=20261228b"></script>
-<script defer src="js/typingtest.js?v=20261228b"></script>
-<script defer src="js/firewall.js?v=20261228b"></script>
-<script defer src="js/browser.js?v=20261228b"></script>
-<script defer src="js/cursor.js?v=20261228b"></script>
-<script defer src="js/decrypt.js?v=20261228b"></script>
-<script defer src="js/scrollbars.js?v=20261228b"></script>
-<script defer src="js/seasons.js?v=20261228b"></script>
-<script defer src="js/phone-icons.js?v=20261228b"></script>
-<script defer src="js/phone.js?v=20261228b"></script>
-<script defer src="js/loader.js?v=20261228b"></script>
+<script defer src="js/favicon.js?v=20261228c"></script>
+<script defer src="js/dot-wall.js?v=20261228c"></script>
+<script defer src="js/desktop-bg.js?v=20261228c"></script>
+<script defer src="js/windows.js?v=20261228c"></script>
+<script defer src="js/theme.js?v=20261228c"></script>
+<script defer src="js/context-menu.js?v=20261228c"></script>
+<script defer src="js/terminal.js?v=20261228c"></script>
+<script defer src="js/clock.js?v=20261228c"></script>
+<script defer src="js/icon-grid.js?v=20261228c"></script>
+<script defer src="js/tray.js?v=20261228c"></script>
+<script defer src="js/konami.js?v=20261228c"></script>
+<script defer src="js/boot-shutdown.js?v=20261228c"></script>
+<script defer src="js/arcade.js?v=20261228c"></script>
+<script defer src="js/snake.js?v=20261228c"></script>
+<script defer src="js/tetris.js?v=20261228c"></script>
+<script defer src="js/typingtest.js?v=20261228c"></script>
+<script defer src="js/firewall.js?v=20261228c"></script>
+<script defer src="js/browser.js?v=20261228c"></script>
+<script defer src="js/cursor.js?v=20261228c"></script>
+<script defer src="js/decrypt.js?v=20261228c"></script>
+<script defer src="js/scrollbars.js?v=20261228c"></script>
+<script defer src="js/seasons.js?v=20261228c"></script>
+<script defer src="js/phone-icons.js?v=20261228c"></script>
+<script defer src="js/phone.js?v=20261228c"></script>
+<script defer src="js/loader.js?v=20261228c"></script>
 
 </body>
 </html>

@@ -89,7 +89,7 @@
   // ── lock screen ──
   var lock=el('phLock');
   function unlock(){release(lock);root.classList.remove('ph-locked');}
-  window.phoneStart=function(){root.classList.add('ph-locked');}; // called once the boot screen is gone
+  window.phoneStart=function(){root.classList.remove('ph-boot');root.classList.add('ph-locked');}; // called once the boot screen is gone
   drag(lock,{
     move:function(dy){follow(lock,'translateY('+Math.min(0,dy)+'px)');},
     end:function(dy,v){if(dy<-90||v<-.4)unlock();else release(lock);},
@@ -272,6 +272,8 @@
   var LINES=[['whoami','ankesh, security analyst'],['cat role.txt','VAPT: web, api, network, mobile, cloud'],['wc -l reports/*','100+ assessments delivered'],['cat status','open to remote work']];
   var wi=0;
   function typeLine(){
+    // only while the widget can be seen
+    if(!isPhone()||document.hidden||['ph-boot','ph-locked','ph-app','ph-shade','ph-recents'].some(has))return setTimeout(typeLine,1000);
     var cmd=el('phCmd'),res=el('phRes'),l=LINES[wi++%LINES.length],n=0;
     res.textContent='';
     if(still.matches){cmd.textContent=l[0];res.textContent=l[1];return;}
@@ -286,10 +288,13 @@
   typeLine();
 
   // ── clocks ──
+  var shown='';
   function tick(){
     var d=new Date();
     var t=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
     var day=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+    if(t+day===shown)return;
+    shown=t+day;
     el('phTime').textContent=t;
     document.querySelectorAll('.ph-clock').forEach(function(n){n.textContent=t;});
     document.querySelectorAll('.ph-date').forEach(function(n){n.textContent=day;});

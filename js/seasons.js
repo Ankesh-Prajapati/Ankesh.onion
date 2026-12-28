@@ -118,7 +118,9 @@ function play(id){
   var fx=FX[o.fx],cv=document.createElement('canvas'),ctx=cv.getContext('2d');
   cv.className='fx-canvas';document.body.appendChild(cv);
   var dpr=Math.min(2,devicePixelRatio||1),W,H,G,pile,ps=[],acc=0,t0=performance.now(),last=t0,t=0;
-  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;G=groundY();pile=new Float32Array(Math.ceil(W/4)+1);}
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;G=groundY();
+    // a phone's address bar sliding away only changes the height: keep the snow
+    var n=Math.ceil(W/4)+1;if(!pile||pile.length!==n)pile=new Float32Array(n);}
   size();
   function add(p){if(ps.length<420){p.max=p.life;ps.push(p);}}
   // start mid-fall so it's already snowing/raining when the effect appears
@@ -126,8 +128,8 @@ function play(id){
   run={cv:cv,raf:0,onresize:size};
   addEventListener('resize',run.onresize);
   function frame(now){
-    // only melting left: ~30fps is plenty
-    if(now-t0>END*1000&&!ps.length&&now-last<30&&now>last){run.raf=requestAnimationFrame(frame);return;}
+    // on phones, and once only melting is left, ~30fps is plenty
+    if((isPhone()||now-t0>END*1000&&!ps.length)&&now-last<30&&now>last){run.raf=requestAnimationFrame(frame);return;}
     var real=Math.max(0,(now-last)/1000),dt=Math.min(.05,real);t=(now-t0)/1000;last=now;run.raf=0;
     if(t<SPAWN_END){
       acc+=fx.rate*Math.min(1,t/1.2)*dt;

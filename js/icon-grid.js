@@ -146,7 +146,7 @@
     var startX, startY, origLeft, origTop;
 
     icon.addEventListener('mousedown', function(e){
-      if(e.button !== 0) return;
+      if(e.button !== 0 || isMobile()) return;
       dragging = true; moved = false;
       startX = e.clientX; startY = e.clientY;
       origLeft = parseInt(icon.style.left) || 0;
@@ -235,6 +235,7 @@
 
     // Right-click → reset to default cell
     icon.addEventListener('contextmenu', function(e){
+      if(isMobile()) return;
       e.preventDefault(); e.stopPropagation();
       delete saved[key];
       try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch(ex){}
@@ -251,13 +252,12 @@
 
   // ── INIT ─────────────────────────────────────────────────────
   function init(){
-    if(isMobile()){ resetMobile(); return; }
-    setupDesktop();
-    layoutIcons(true);
     icons.forEach(function(icon, i){ makeDraggable(icon, i); });
+    onResize();
   }
 
   window.addEventListener('resize', onResize);
+  phoneQuery.addEventListener('change', onResize); // Safari settles this only after "resize"
   // Run after boot screen clears
   document.addEventListener('DOMContentLoaded', function(){ setTimeout(init, 200); });
 

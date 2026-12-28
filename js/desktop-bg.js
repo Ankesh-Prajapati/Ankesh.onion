@@ -53,8 +53,12 @@ function _drawMatrix(accent){
   }
 }
 
+function _bgNext(ms){setTimeout(function(){requestAnimationFrame(_bgDraw);},ms);}
+
 function _bgDraw(ts){
-  requestAnimationFrame(_bgDraw);
+  // a full-screen phone app covers the wallpaper: just look again shortly
+  if(document.documentElement.classList.contains("ph-app"))return _bgNext(250);
+  _bgNext(_bgStyle==="matrix"?17:110);
   // matrix rain runs at ~30fps to match the classic cadence, the scenes at ~8fps
   if(ts-_bgLastTick<(_bgStyle==="matrix"?33:125))return;
   _bgLastTick=ts;
