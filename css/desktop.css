@@ -52,24 +52,28 @@
   max-width:80px;
 }
 
-/* picture wallpapers are busy: put a soft plate behind each icon and the clock */
+/* picture wallpapers are busy: the edges fade softly behind the icons and clock,
+   names sit on a small pill, and the full tile only shows on hover */
+html.scene #desktop{--shade:6,7,14;}
+html.scene.light #desktop{--shade:246,250,248;}
 @media (min-width:769px){
-  /* equal tiles with an 8px gap all round (the icon grid cell is 82 x 86) */
-  html.scene .icon{height:78px;justify-content:center;gap:7px;isolation:isolate;}
+  html.scene #desktop::before{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(to left,rgba(var(--shade),0.72),rgba(var(--shade),0.5) 190px,transparent 400px),
+      radial-gradient(circle 440px at 0 100%,rgba(var(--shade),0.85),rgba(var(--shade),0.6) 45%,transparent);
+  }
+  html.scene .icon{height:78px;justify-content:center;gap:6px;isolation:isolate;}
   html.scene .icon,html.scene .icon:hover,html.scene .icon:active{background:none;}
   html.scene .icon::before{
-    content:"";position:absolute;inset:0 4px;z-index:-1;border-radius:14px;
-    background:rgba(var(--bg-rgb),0.72);border:1px solid rgba(255,255,255,0.09);
-    backdrop-filter:blur(6px);transition:background 0.2s,border-color 0.2s;
+    content:"";position:absolute;inset:0 4px;z-index:-1;border-radius:12px;opacity:0;
+    background:rgba(var(--accent-rgb),0.16);transition:opacity 0.2s;
   }
-  html.scene.light .icon::before{background:rgba(250,252,251,0.74);border-color:rgba(255,255,255,0.85);box-shadow:0 2px 8px rgba(29,52,44,0.12);}
-  html.scene .icon:hover::before{border-color:rgba(var(--accent-rgb),0.7);background:rgba(var(--bg-rgb),0.9);}
-  html.scene .icon-img{height:1.9rem;display:flex;align-items:center;justify-content:center;}
-  html.scene .icon-label{max-width:70px;text-shadow:none;}
+  html.scene .icon:hover::before{opacity:1;}
+  html.scene .icon-img{height:2.1rem;font-size:2.1rem;display:flex;align-items:center;justify-content:center;}
+  html.scene .icon-label{padding:2px 6px;border-radius:6px;background:rgba(var(--shade),0.62);text-shadow:none;}
 }
-html.scene:not(.light) .icon-img{filter:drop-shadow(0 0 1px rgba(255,255,255,0.75));}
-html.scene #deskClock{background:rgba(var(--bg-rgb),0.72);border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(6px);padding:12px 16px;border-radius:14px;margin-left:-8px;}
-html.scene.light #deskClock{background:rgba(250,252,251,0.74);border-color:rgba(255,255,255,0.85);box-shadow:0 2px 8px rgba(29,52,44,0.12);}
+html.scene:not(.light) .icon-img{filter:drop-shadow(0 0 1px rgba(255,255,255,0.75)) drop-shadow(0 3px 5px rgba(0,0,0,0.6));}
+html.scene.light .icon-img{filter:drop-shadow(0 2px 3px rgba(29,52,44,0.3));}
 html.scene #deskClockDate{color:var(--text)!important;}
 
 /* Taskbar */
