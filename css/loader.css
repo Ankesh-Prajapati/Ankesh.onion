@@ -4,7 +4,7 @@
    overlay - just a terminal box printing a few boot lines. */
 #loadingScreen {
   position: fixed; inset: 0; z-index: 999999;
-  background: #0d1117;
+  background: var(--bg);
   display: flex; align-items: center; justify-content: center;
   transition: opacity 0.25s ease;
 }
@@ -12,7 +12,7 @@
   width: min(92vw, 460px);
   border: 1px solid rgba(var(--accent-rgb), 0.35);
   border-radius: 8px;
-  background: rgba(13, 17, 22, 0.9);
+  background: var(--panel);
   box-shadow: 0 0 40px rgba(var(--accent-rgb), 0.12);
   padding: 16px 18px;
   font-family: "Fira Code", monospace;
@@ -24,7 +24,7 @@
 }
 .boot-dot { width: 9px; height: 9px; border-radius: 50%; }
 .boot-dot.r { background: var(--red); }
-.boot-dot.a { background: var(--amber); }
+.boot-dot.a { background: #febc2e; }
 .boot-dot.g { background: var(--green); }
 .boot-label { margin-left: 8px; font-size: 0.65rem; color: var(--muted); }
 .boot-lines {
