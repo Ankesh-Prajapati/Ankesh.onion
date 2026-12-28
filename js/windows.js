@@ -44,6 +44,8 @@ function openWindow(name) {
     win.dataset.cascaded = 'true';
   }
 
+  clearTimeout(closeTimers[name]); // reopened while still fading out
+  win.classList.remove('closing');
   win.style.display = 'flex';
   win.classList.remove('minimized');
   focusWindow(win, name);
@@ -56,14 +58,23 @@ function openWindow(name) {
   if (window.innerWidth > 768) showNotif('Opened', '~/' + name + ' loaded successfully');
 }
 
+const closeTimers = {};
 function closeWindow(name) {
   const win = document.getElementById('win-' + name);
   if (!win) return;
-  win.style.display = 'none';
-  win.classList.remove('minimized', 'maximized', 'focused');
+  if (win.style.display === 'none' || win.classList.contains('closing')) return;
   if (name === 'arcade') Arcade.close();
-  if (name === 'browser') browserClose();
+  if (activeWindow === name) activeWindow = null;
+  win.classList.remove('focused');
+  win.classList.add('closing');
   updateTaskbar();
+  // matches the winOut animation; nothing to wait for when it can't be seen
+  const instant = win.classList.contains('minimized') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  closeTimers[name] = setTimeout(() => {
+    win.style.display = 'none';
+    win.classList.remove('minimized', 'maximized', 'closing');
+    if (name === 'browser') browserClose();
+  }, instant ? 0 : 180);
 }
 
 function minimizeWindow(name) {
@@ -126,7 +137,7 @@ function updateTaskbar() {
   const labels = { about: '👤 about', skills: '⚡ skills', experience: '📋 experience', projects: '🛡️ projects', certs: '🎓 certs', contact: '📡 contact', terminal: '💻 terminal', neofetch: '🖥️ neofetch', wallpaper: '🎨 theme', arcade: '🎮 arcade', browser: '🧅 browser' };
   wins.forEach(n => {
     const win = document.getElementById('win-' + n);
-    if (!win || win.style.display === 'none') return;
+    if (!win || win.style.display === 'none' || win.classList.contains('closing')) return;
     const btn = document.createElement('button');
     btn.className = 'taskbar-task' + (activeWindow === n ? ' active' : '');
     btn.dataset.task = n;

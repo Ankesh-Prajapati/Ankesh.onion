@@ -54,11 +54,22 @@
 
 /* picture wallpapers are busy: put a soft plate behind each icon and the clock */
 @media (min-width:769px){
-  html.scene .icon{background:rgba(var(--bg-rgb),0.78);}
-  html.scene .icon:hover{background:linear-gradient(rgba(var(--accent-rgb),0.18),rgba(var(--accent-rgb),0.18)),rgba(var(--bg-rgb),0.9);}
+  /* equal tiles with an 8px gap all round (the icon grid cell is 82 x 86) */
+  html.scene .icon{height:78px;justify-content:center;gap:7px;isolation:isolate;}
+  html.scene .icon,html.scene .icon:hover,html.scene .icon:active{background:none;}
+  html.scene .icon::before{
+    content:"";position:absolute;inset:0 4px;z-index:-1;border-radius:14px;
+    background:rgba(var(--bg-rgb),0.72);border:1px solid rgba(255,255,255,0.09);
+    backdrop-filter:blur(6px);transition:background 0.2s,border-color 0.2s;
+  }
+  html.scene.light .icon::before{background:rgba(250,252,251,0.74);border-color:rgba(255,255,255,0.85);box-shadow:0 2px 8px rgba(29,52,44,0.12);}
+  html.scene .icon:hover::before{border-color:rgba(var(--accent-rgb),0.7);background:rgba(var(--bg-rgb),0.9);}
+  html.scene .icon-img{height:1.9rem;display:flex;align-items:center;justify-content:center;}
+  html.scene .icon-label{max-width:70px;text-shadow:none;}
 }
 html.scene:not(.light) .icon-img{filter:drop-shadow(0 0 1px rgba(255,255,255,0.75));}
-html.scene #deskClock{background:rgba(var(--bg-rgb),0.78);padding:10px 14px;border-radius:10px;margin-left:-8px;}
+html.scene #deskClock{background:rgba(var(--bg-rgb),0.72);border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(6px);padding:12px 16px;border-radius:14px;margin-left:-8px;}
+html.scene.light #deskClock{background:rgba(250,252,251,0.74);border-color:rgba(255,255,255,0.85);box-shadow:0 2px 8px rgba(29,52,44,0.12);}
 html.scene #deskClockDate{color:var(--text)!important;}
 
 /* Taskbar */

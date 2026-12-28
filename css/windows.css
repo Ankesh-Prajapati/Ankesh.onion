@@ -14,13 +14,15 @@
   overflow:hidden;
 }
 @keyframes winIn{from{opacity:0;transform:translateY(24px) scale(0.92);}}
+@keyframes winOut{to{opacity:0;transform:translateY(14px) scale(0.94);}}
+.window.closing,.window.arc-window.closing{animation:winOut 0.18s ease-in forwards;pointer-events:none;}
 /* shrinks into its taskbar button; --min-x/--min-y are set in setMinimized() */
 .window.minimized{
   opacity:0;visibility:hidden;pointer-events:none;
   transform:translate(var(--min-x,0px),var(--min-y,60px)) scale(0.12);
 }
 .window.arc-window{animation:none;} /* the console has its own power-on pop */
-@media (prefers-reduced-motion:reduce){.window{animation:none;transition:none;}}
+@media (prefers-reduced-motion:reduce){.window,.window.closing,.window.arc-window.closing{animation:none;transition:none;}}
 .window.maximized{
   top:0!important;left:0!important;
   width:100%!important;height:calc(100vh - 44px)!important;
