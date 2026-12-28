@@ -326,10 +326,11 @@ var Arcade=(function(){
   }
 
   function resizeStage(){
-    var r=stage.getBoundingClientRect();if(!r.width||!r.height)return;
+    // offset sizes ignore the zoom animation, getBoundingClientRect does not
+    var w=stage.offsetWidth,h=stage.offsetHeight;if(!w||!h)return;
     var d=Math.min(2,window.devicePixelRatio||1);
-    api.W=r.width;api.H=r.height;
-    canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);
+    api.W=w;api.H=h;
+    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
     ctx.setTransform(d,0,0,d,0,0);ctx.imageSmoothingEnabled=false;
   }
   function onResize(){
@@ -342,9 +343,9 @@ var Arcade=(function(){
   // ── menu banner: low-res pixel scene, CSS scales it up ──
   var bw=0,BH=26,stars=[],popAt=0;
   function sizeBanner(){
-    var r=banner.getBoundingClientRect();if(!r.width)return;
-    var px=Math.max(1,Math.round(r.height/BH));
-    bw=Math.ceil(r.width/px);banner.width=bw;banner.height=BH;
+    var w=banner.offsetWidth;if(!w)return;
+    var px=Math.max(1,Math.round(banner.offsetHeight/BH));
+    bw=Math.ceil(w/px);banner.width=bw;banner.height=BH;
     stars=[];for(var i=0;i<Math.round(bw/6);i++)stars.push({x:Math.random()*bw|0,y:Math.random()*12|0,p:Math.random()*6});
   }
   function drawBanner(t){
