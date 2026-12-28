@@ -92,7 +92,7 @@ function detectClient(){
 }
 
 function applyIntruderRecon(loc,client){
-  if(isPhone())return phoneNotify("Security alert","Intruder detected: "+loc+" · "+client.browser+" on "+client.os,"🚨");
+  if(isPhone())return phoneNotify("Security alert","Intruder detected: "+loc+" · "+client.browser+" on "+client.os,"alert");
   var toast=document.getElementById("intruderToast");
   if(!toast)return;
   var originEl=toast.querySelector(".intruder-origin");

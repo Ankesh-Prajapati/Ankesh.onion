@@ -156,8 +156,8 @@
 <!-- Performance -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet"/></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet"/></noscript>
 
 <!-- Icons (static ones for crawlers; the animated #favicon below is swapped in by js/favicon.js) -->
 <link rel="icon" href="favicon.ico" sizes="48x48"/>
@@ -168,17 +168,18 @@
 <link id="favicon" rel="icon" type="image/png" href="assets/icons/favicon-48.png"/>
 
 <!-- Styles (loaded in cascade order) -->
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/cursor.css">
-<link rel="stylesheet" href="css/loader.css">
-<link rel="stylesheet" href="css/desktop.css">
-<link rel="stylesheet" href="css/windows.css">
-<link rel="stylesheet" href="css/terminal.css">
-<link rel="stylesheet" href="css/theme.css">
-<link rel="stylesheet" href="css/arcade.css">
-<link rel="stylesheet" href="css/animations.css">
-<link rel="stylesheet" href="css/responsive.css">
-<link rel="stylesheet" href="css/phone.css">
+<!-- change ?v= on every release: it stops browsers mixing old and new files -->
+<link rel="stylesheet" href="css/base.css?v=20261228a">
+<link rel="stylesheet" href="css/cursor.css?v=20261228a">
+<link rel="stylesheet" href="css/loader.css?v=20261228a">
+<link rel="stylesheet" href="css/desktop.css?v=20261228a">
+<link rel="stylesheet" href="css/windows.css?v=20261228a">
+<link rel="stylesheet" href="css/terminal.css?v=20261228a">
+<link rel="stylesheet" href="css/theme.css?v=20261228a">
+<link rel="stylesheet" href="css/arcade.css?v=20261228a">
+<link rel="stylesheet" href="css/animations.css?v=20261228a">
+<link rel="stylesheet" href="css/responsive.css?v=20261228a">
+<link rel="stylesheet" href="css/phone.css?v=20261228a">
 <script>try{if(localStorage.getItem("uiMode")==="light")document.documentElement.classList.add("light");}catch(e){}
 /* phones and tablets, either way up, get the phone layout */
 function isPhone(){return document.documentElement.classList.contains("phone");}
@@ -397,9 +398,17 @@ set();q.addEventListener("change",set);})();</script>
 
 <!-- Phone mode (css/phone.css, js/phone.js): hidden on desktop -->
 <div class="ph" id="phWidget">
-  <div class="ph-clock"></div>
   <div class="ph-date"></div>
+  <div class="ph-clock"></div>
   <div class="ph-role">Ankesh Prajapati · Security Analyst</div>
+</div>
+<button type="button" class="ph" id="phTerm" aria-label="Open terminal">
+  <small>Terminal</small><i>$</i> <span id="phCmd"></span><span id="phRes"></span>
+</button>
+<div class="ph" id="phRecents" role="region" aria-label="Recent apps">
+  <div class="rc-none">No recent apps</div>
+  <div id="phRail"></div>
+  <button type="button" id="phRcClear">Clear all</button>
 </div>
 <div class="ph" id="phShade" role="region" aria-label="Notifications">
   <div class="ph-inner">
@@ -411,8 +420,8 @@ set();q.addEventListener("change",set);})();</script>
 </div>
 <div class="ph" id="phLock" role="region" aria-label="Lock screen">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-  <div class="ph-clock"></div>
   <div class="ph-date"></div>
+  <div class="ph-clock"></div>
   <div class="ph-notes" id="phLockNotes"></div>
   <button type="button" id="phUnlock">Swipe up or tap to unlock</button>
 </div>
@@ -1128,30 +1137,31 @@ set();q.addEventListener("change",set);})();</script>
 
 
 <!-- Scripts (order matters: utilities and state first, boot last) -->
-<script defer src="js/favicon.js"></script>
-<script defer src="js/dot-wall.js"></script>
-<script defer src="js/desktop-bg.js"></script>
-<script defer src="js/windows.js"></script>
-<script defer src="js/theme.js"></script>
-<script defer src="js/context-menu.js"></script>
-<script defer src="js/terminal.js"></script>
-<script defer src="js/clock.js"></script>
-<script defer src="js/icon-grid.js"></script>
-<script defer src="js/tray.js"></script>
-<script defer src="js/konami.js"></script>
-<script defer src="js/boot-shutdown.js"></script>
-<script defer src="js/arcade.js"></script>
-<script defer src="js/snake.js"></script>
-<script defer src="js/tetris.js"></script>
-<script defer src="js/typingtest.js"></script>
-<script defer src="js/firewall.js"></script>
-<script defer src="js/browser.js"></script>
-<script defer src="js/cursor.js"></script>
-<script defer src="js/decrypt.js"></script>
-<script defer src="js/scrollbars.js"></script>
-<script defer src="js/seasons.js"></script>
-<script defer src="js/phone.js"></script>
-<script defer src="js/loader.js"></script>
+<script defer src="js/favicon.js?v=20261228a"></script>
+<script defer src="js/dot-wall.js?v=20261228a"></script>
+<script defer src="js/desktop-bg.js?v=20261228a"></script>
+<script defer src="js/windows.js?v=20261228a"></script>
+<script defer src="js/theme.js?v=20261228a"></script>
+<script defer src="js/context-menu.js?v=20261228a"></script>
+<script defer src="js/terminal.js?v=20261228a"></script>
+<script defer src="js/clock.js?v=20261228a"></script>
+<script defer src="js/icon-grid.js?v=20261228a"></script>
+<script defer src="js/tray.js?v=20261228a"></script>
+<script defer src="js/konami.js?v=20261228a"></script>
+<script defer src="js/boot-shutdown.js?v=20261228a"></script>
+<script defer src="js/arcade.js?v=20261228a"></script>
+<script defer src="js/snake.js?v=20261228a"></script>
+<script defer src="js/tetris.js?v=20261228a"></script>
+<script defer src="js/typingtest.js?v=20261228a"></script>
+<script defer src="js/firewall.js?v=20261228a"></script>
+<script defer src="js/browser.js?v=20261228a"></script>
+<script defer src="js/cursor.js?v=20261228a"></script>
+<script defer src="js/decrypt.js?v=20261228a"></script>
+<script defer src="js/scrollbars.js?v=20261228a"></script>
+<script defer src="js/seasons.js?v=20261228a"></script>
+<script defer src="js/phone-icons.js?v=20261228a"></script>
+<script defer src="js/phone.js?v=20261228a"></script>
+<script defer src="js/loader.js?v=20261228a"></script>
 
 </body>
 </html>

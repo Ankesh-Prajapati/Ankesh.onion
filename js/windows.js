@@ -46,10 +46,10 @@ function openWindow(name) {
     win.dataset.cascaded = 'true';
   }
 
-  if (isPhone()) growFromIcon(win, name);
   clearTimeout(closeTimers[name]); // reopened while still fading out
   win.classList.remove('closing');
   win.style.display = 'flex';
+  if (isPhone()) growFromIcon(win, name);
   win.classList.remove('minimized');
   focusWindow(win, name);
   updateTaskbar();
@@ -66,7 +66,7 @@ function growFromIcon(win, name) {
   const ic = document.querySelector('#desktopIcons .icon[ondblclick*="' + name + '" i]');
   if (!ic || !ic.offsetWidth) return;
   const g = ic.offsetParent || document.body, r = g.getBoundingClientRect();
-  win.style.transformOrigin = (r.left + ic.offsetLeft + ic.offsetWidth / 2) + 'px ' + (r.top + ic.offsetTop) + 'px';
+  win.style.transformOrigin = (r.left + ic.offsetLeft + ic.offsetWidth / 2) + 'px ' + (r.top + ic.offsetTop - win.offsetTop) + 'px';
 }
 
 const closeTimers = {};
