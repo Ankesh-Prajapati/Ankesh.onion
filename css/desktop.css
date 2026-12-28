@@ -187,6 +187,9 @@ html.scene #deskClockDate{color:var(--text)!important;}
    every dimension inside is in em, so responsive sizing is one property. */
 .id-ticket-wrapper{
   --it-bg:#1a2330; --it-bg-light:#222e3d;
+  /* the card is dark in both modes, so it keeps its own dark-mode colours */
+  --accent:var(--accent-raw,#00ff9d);--accent-rgb:var(--accent-raw-rgb,0,255,157);
+  --muted:#9aa7b5;--text:#f8fafc;--border:#3a4756;--panel-header:#161b22;
   position:relative;font-size:15px;perspective:1000px;display:inline-block;user-select:none;
   max-width:100%;
 }
@@ -199,7 +202,7 @@ html.scene #deskClockDate{color:var(--text)!important;}
 }
 .id-card-close:hover{background:rgba(var(--accent-rgb),0.2);border-color:var(--accent);color:var(--accent);}
 .it-ticket{
-  position:relative;width:22em;max-width:86vw;color:#f8fafc;
+  position:relative;width:22em;max-width:86vw;border-radius:1em;color:#f8fafc;
   font-family:"Fira Code",monospace;
   transform-style:preserve-3d;
   transition:transform 0.6s cubic-bezier(0.23,1,0.32,1),box-shadow 0.6s ease;

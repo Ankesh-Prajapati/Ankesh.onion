@@ -371,7 +371,7 @@
     line-height:1;letter-spacing:0.04em;
   ">00:00:00</div>
   <div id="deskClockDate" style="
-    font-size:0.72rem;color:rgba(var(--accent-rgb),0.45);
+    font-size:0.72rem;color:var(--muted);
     margin-top:5px;letter-spacing:0.16em;
   ">MON, JAN 01 2025</div>
   <div id="deskClockSec" style="
@@ -815,7 +815,7 @@
   </div>
   <div class="win-body" style="padding:0;overflow:hidden;">
     <div class="terminal-body" id="termBody">
-      <textarea class="term-capture" id="termCapture"
+      <textarea class="term-capture" id="termCapture" aria-label="Terminal input"
         autocomplete="off" autocorrect="off" autocapitalize="none"
         spellcheck="false"></textarea>
       <div class="term-scroll" id="termScroll">
@@ -857,7 +857,7 @@
 </div>
 
 <!-- Neofetch Window -->
-<div class="window" id="win-neofetch" style="width:620px;top:70px;left:610px;display:none;" data-win="neofetch" data-no-cascade="true">
+<div class="window" id="win-neofetch" style="width:720px;top:70px;left:510px;display:none;" data-win="neofetch" data-no-cascade="true">
   <div class="win-titlebar" onmousedown="startDrag(event,'win-neofetch')" ontouchstart="startDragTouch(event,'win-neofetch')">
     <div class="win-dots">
       <div class="win-dot close" onclick="closeWindow('neofetch')"></div>
@@ -867,7 +867,7 @@
     <div class="win-title">🖥️ neofetch - System Info</div>
     <div class="win-title-right"></div>
   </div>
-  <div class="win-body" style="background:#000;overflow:hidden;">
+  <div class="win-body" style="overflow:hidden;">
     <div class="neofetch-body">
       <div class="neofetch-logo">
    █████╗ ███╗   ██╗██╗  ██╗███████╗███████╗██╗  ██╗
@@ -877,19 +877,19 @@
   ██║  ██║██║ ╚████║██║  ██╗███████╗███████║██║  ██║
   ╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝</div>
       <div class="neofetch-info">
-        <span class="nf-key" style="color:var(--accent);font-weight:700">ankesh</span><span style="color:#6e7681">@</span><span style="color:var(--highlight);font-weight:700">root</span><br>
-        <span style="color:#30363d">────────────────────────────────</span><br>
-        <span class="nf-key">OS:</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="nf-val">Ankesh-OS 2.5.1 x86_64</span><br>
-        <span class="nf-key">Kernel:</span>&nbsp;&nbsp; <span class="nf-val">6.6.9-amd64</span><br>
-        <span class="nf-key">Host:</span>&nbsp;&nbsp;&nbsp;&nbsp; <span class="nf-val">Ankesh Prajapati</span><br>
-        <span class="nf-key">Role:</span>&nbsp;&nbsp;&nbsp;&nbsp; <span class="nf-val">Security Analyst (VAPT)</span><br>
-        <span class="nf-key">Company:</span> <span class="nf-val">Securis360</span><br>
-        <span class="nf-key">Shell:</span>&nbsp;&nbsp;&nbsp; <span class="nf-val">zsh 5.9 + oh-my-zsh</span><br>
-        <span class="nf-key">WM:</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="nf-val">i3wm / Openbox</span><br>
-        <span class="nf-key">Terminal:</span> <span class="nf-val">Terminator + tmux</span><br>
-        <span class="nf-key">Location:</span> <span class="nf-val">India</span><br>
-        <span class="nf-key">Uptime:</span>&nbsp;&nbsp; <span class="nf-val" id="nfUptime">calculating...</span><br>
-        <span class="nf-key">VAPT:</span>&nbsp;&nbsp;&nbsp;&nbsp; <span class="nf-val">100+ Engagements</span><br>
+        <span style="color:var(--accent);font-weight:700">ankesh</span><span style="color:var(--muted)">@</span><span style="color:var(--highlight);font-weight:700">root</span><br>
+        <span style="color:var(--border)">────────────────────────────────</span><br>
+        <span class="nf-key">OS:</span><span class="nf-val">Ankesh-OS 2.5.1 x86_64</span><br>
+        <span class="nf-key">Kernel:</span><span class="nf-val">6.6.9-amd64</span><br>
+        <span class="nf-key">Host:</span><span class="nf-val">Ankesh Prajapati</span><br>
+        <span class="nf-key">Role:</span><span class="nf-val">Security Analyst (VAPT)</span><br>
+        <span class="nf-key">Company:</span><span class="nf-val">Securis360</span><br>
+        <span class="nf-key">Shell:</span><span class="nf-val">zsh 5.9 + oh-my-zsh</span><br>
+        <span class="nf-key">WM:</span><span class="nf-val">i3wm / Openbox</span><br>
+        <span class="nf-key">Terminal:</span><span class="nf-val">Terminator + tmux</span><br>
+        <span class="nf-key">Location:</span><span class="nf-val">India</span><br>
+        <span class="nf-key">Uptime:</span><span class="nf-val" id="nfUptime">calculating...</span><br>
+        <span class="nf-key">VAPT:</span><span class="nf-val">100+ Engagements</span><br>
         <br>
         <span style="background:#ff5f57;padding:0 7px;border-radius:2px">&nbsp;</span>&nbsp;<span style="background:#febc2e;padding:0 7px;border-radius:2px">&nbsp;</span>&nbsp;<span style="background:#28c840;padding:0 7px;border-radius:2px">&nbsp;</span>&nbsp;<span style="background:#00ff9d;padding:0 7px;border-radius:2px">&nbsp;</span>&nbsp;<span style="background:#58a6ff;padding:0 7px;border-radius:2px">&nbsp;</span>&nbsp;<span style="background:#ff3355;padding:0 7px;border-radius:2px">&nbsp;</span>
       </div>
@@ -989,14 +989,14 @@
           <div class="wheel-controls">
             <div class="slider-row">
               <div class="slider-label">Brightness <span id="brtVal">100%</span></div>
-              <input type="range" class="theme-slider" id="brtSlider" min="0" max="100" value="100">
+              <input type="range" class="theme-slider" id="brtSlider" aria-label="Brightness" min="0" max="100" value="100">
             </div>
             <div class="slider-row">
               <div class="slider-label">Saturation <span id="satVal">100%</span></div>
-              <input type="range" class="theme-slider" id="satSlider" min="0" max="100" value="100">
+              <input type="range" class="theme-slider" id="satSlider" aria-label="Saturation" min="0" max="100" value="100">
             </div>
             <div class="color-preview-wrap">
-              <input type="text" class="color-hex-input" id="hexInput" value="#00ff9d" maxlength="7" spellcheck="false">
+              <input type="text" class="color-hex-input" id="hexInput" aria-label="Accent colour hex code" value="#00ff9d" maxlength="7" spellcheck="false">
               <div class="color-preview-swatch" id="previewSwatch" style="background:#00ff9d;"></div>
             </div>
             <button class="apply-theme-btn" onclick="applyCustomTheme()">⚡ Apply Theme</button>

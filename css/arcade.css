@@ -173,10 +173,11 @@
 .arc-lb{display:flex;gap:.8em;padding:0 .6em;color:#8fa79a;}
 .arc-lb span:nth-child(2){flex:1;text-align:left;}
 .arc-lb.me{color:var(--accent);background:rgba(var(--accent-rgb),.1);}
+.arc-ovl:has(.arc-help){background:#020604;}
 .arc-help{display:flex;flex-direction:column;gap:.9em;text-align:left;}
 .arc-help div{display:flex;align-items:center;gap:.9em;}
 .arc-help kbd{min-width:4.8em;text-align:center;margin:0;}
-.arc-help p{color:#5f7a6c;font-size:.85em;line-height:1.9;}
+.arc-help p{color:#8ba698;font-size:.85em;line-height:1.9;}
 
 .arc-toast{position:absolute;right:.8em;bottom:.8em;z-index:10;pointer-events:none;opacity:0;
   font-family:"Press Start 2P",monospace;font-size:.45em;padding:.6em .8em;

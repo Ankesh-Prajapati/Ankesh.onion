@@ -31,7 +31,7 @@
   word-break:break-word;
 }
 .term-ps1-u{color:var(--accent);}
-.term-ps1-at,.term-ps1-p{color:#6e7681;}
+.term-ps1-at,.term-ps1-p{color:var(--muted);}
 .term-ps1-h{color:var(--highlight);}
 .term-typed-span{color:var(--text);}
 .term-cursor{
@@ -58,12 +58,12 @@
 
 /* Neofetch window */
 .neofetch-body{
-  background:#000;padding:14px 18px;font-size:0.76rem;
-  display:flex;gap:20px;align-items:flex-start;
+  background:var(--panel);padding:14px 18px;font-size:0.76rem;
+  display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-start;align-content:flex-start;
   flex:1;min-height:0;overflow-y:auto;
 }
 .neofetch-logo{color:var(--accent);white-space:pre;line-height:1.35;font-size:0.67rem;flex-shrink:0;}
-.neofetch-info{color:var(--text);line-height:1.85;flex:1;}
-.nf-key{color:var(--accent);}
+.neofetch-info{color:var(--text);line-height:1.85;flex:1 0 auto;max-width:100%;}
+.nf-key{color:var(--accent);display:inline-block;width:10ch;}
 .nf-val{color:var(--text);}
 

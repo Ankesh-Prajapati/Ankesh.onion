@@ -3,7 +3,7 @@
 /* Alert overlay (Konami) */
 .alert-overlay{
   position:fixed;inset:0;
-  background:radial-gradient(circle at center,rgba(255,30,60,0.7),rgba(0,0,0,0.97));
+  background:radial-gradient(circle at center,rgba(255,30,60,0.7),rgba(0,0,0,0.97)) #0a0c10;
   z-index:99998;display:none;align-items:center;justify-content:center;
   flex-direction:column;color:#ffeaea;text-align:center;font-family:"Fira Code",monospace;
 }

@@ -13,8 +13,8 @@ function showCtxMenu(e){
   e.preventDefault();
   const m=document.getElementById("ctxMenu");
   m.style.display="block";
-  m.style.left=e.clientX+"px";
-  m.style.top=e.clientY+"px";
+  m.style.left=Math.max(0,Math.min(e.clientX,innerWidth-m.offsetWidth-8))+"px";
+  m.style.top=Math.max(0,Math.min(e.clientY,innerHeight-m.offsetHeight-8))+"px";
 }
 function hideCtx(){document.getElementById("ctxMenu").style.display="none";}
 document.addEventListener("click",(e)=>{

@@ -13,7 +13,7 @@
 .preset-swatch{width:28px;height:28px;border-radius:50%;box-shadow:0 0 10px currentColor;}
 .preset-name{font-size:0.58rem;color:var(--muted);text-align:center;}
 .color-wheel-wrap{
-  display:flex;gap:20px;align-items:flex-start;
+  display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;
 }
 .wheel-canvas-wrap{position:relative;flex-shrink:0;}
 #themeWheel{border-radius:50%;cursor:crosshair;display:block;}
@@ -23,11 +23,11 @@
   transform:translate(-50%,-50%);box-shadow:0 0 4px rgba(0,0,0,0.8);
   transition:left 0.1s,top 0.1s;
 }
-.wheel-controls{flex:1;display:flex;flex-direction:column;gap:12px;}
+.wheel-controls{flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:12px;}
 .slider-row{display:flex;flex-direction:column;gap:4px;}
 .slider-label{font-size:0.62rem;color:var(--muted);display:flex;justify-content:space-between;}
 .slider-label span{color:var(--text);}
-.theme-slider{
+.theme-slider{min-width:0;
   -webkit-appearance:none;appearance:none;
   width:100%;height:4px;border-radius:2px;outline:none;cursor:pointer;
   background:rgba(127,140,135,0.3);
@@ -38,7 +38,7 @@
   box-shadow:0 0 6px var(--accent);
 }
 .color-preview-wrap{display:flex;gap:10px;align-items:center;margin-top:4px;}
-.color-hex-input{
+.color-hex-input{min-width:0;
   flex:1;background:rgba(127,140,135,0.08);border:1px solid var(--border);
   border-radius:6px;padding:6px 10px;font-family:inherit;font-size:0.8rem;
   color:var(--text);outline:none;
@@ -83,7 +83,7 @@ html.light .icon-label{color:#14211c;font-weight:600;text-shadow:0 0 3px #f4f8f6
 html.light .chip,html.light .project-card,html.light .cert-item,html.light .contact-item{background:#f2f6f4;}
 html.light .br-url{background:#fff;}
 html.light [data-tip]:hover::after{background:#fff;}
-html.light .apply-theme-btn{color:#fff;}
+html.light .apply-theme-btn,html.light .br-open{color:#fff;}
 html.light .preset-swatch{box-shadow:inset 0 0 0 1px rgba(0,0,0,0.15)!important;}
 html.light .theme-slider::-webkit-slider-thumb{box-shadow:0 1px 3px rgba(0,0,0,0.35)!important;}
 .mode-swatch{border:1px solid var(--border);box-shadow:none!important;border-radius:6px;}
@@ -91,7 +91,6 @@ html.light #deskClockTime{text-shadow:none!important;}
 html:not(.light) #deskClockDate{text-shadow:0 0 4px #000,0 0 8px #000;}
 html.light #deskClockDate{color:var(--muted)!important;}
 html.light .avatar{background:#e3eeea;box-shadow:none;}
-html.light .neofetch-body{background:var(--panel);}
 /* ROOTBOY: light shell, but its screen stays dark so it keeps the bright accent */
 html.light .arc-device{--accent:var(--accent-raw,#00ff9d);--accent-rgb:var(--accent-raw-rgb,0,255,157);
   --sh1:#eceff2;--sh2:#cdd3d9;--sh-edge:#a9b2bb;--hl:rgba(255,255,255,.95);--circ:.2;}

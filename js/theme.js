@@ -205,7 +205,8 @@ let _currentAccentHex="#00ff9d";
 function accentForMode(hex){
   if(!document.documentElement.classList.contains("light"))return hex;
   let c=[1,3,5].map(i=>parseInt(hex.substr(i,2),16));
-  for(let k=0;k<25&&(.2126*c[0]+.7152*c[1]+.0722*c[2])/255>.36;k++)c=c.map(v=>Math.round(v*.88));
+  const lum=()=>c.map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+  while(lum()>.105)c=c.map(v=>Math.floor(v*.95)); // about 6.5:1 on a panel, still 4.5:1 on tinted buttons
   return "#"+c.map(v=>v.toString(16).padStart(2,"0")).join("");
 }
 function applyThemeColor(hex, silent) {
