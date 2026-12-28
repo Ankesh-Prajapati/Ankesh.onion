@@ -325,6 +325,5 @@ function buildWallpaperPicker() {
   _wheelHue=h;_wheelSat=s;_wheelBrt=v;
   buildWallpaperStyleGrid();
   buildPresetGrid();
-  // Delay wheel init until window is visible
-  setTimeout(initThemeWheel, 50);
+  // the wheel itself is drawn when the Theme window opens (openWindow)
 }

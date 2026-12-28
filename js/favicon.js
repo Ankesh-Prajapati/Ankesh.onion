@@ -50,7 +50,7 @@
       ctx.font = 'bold 7px monospace';
       if(Math.random() < 0.1) d.char = chars[Math.floor(Math.random()*chars.length)];
       ctx.fillText(d.char, d.x-3, d.y);
-      d.y += d.speed;
+      d.y += d.speed*2;
       if(d.y > 34){ d.y = -4; d.char = chars[Math.floor(Math.random()*chars.length)]; }
     });
 
@@ -69,10 +69,14 @@
     ctx.fillStyle = 'rgba(0,255,157,0.12)';
     ctx.fillRect(0, scanY, 32, 2);
 
-    frame++;
+    frame+=8;
     favicon = document.getElementById('favicon');
     if(favicon) favicon.href = canvas.toDataURL('image/png');
-    requestAnimationFrame(drawFavicon);
   }
-  window.addEventListener('DOMContentLoaded', drawFavicon);
+  // Encoding a PNG per frame is expensive: 4fps is plenty for a tab icon, and
+  // phones (no visible tab icon) and background tabs skip it entirely.
+  if(matchMedia('(pointer: coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.addEventListener('load', function(){
+    setInterval(function(){ if(!document.hidden) drawFavicon(); }, 250);
+  });
 })();
